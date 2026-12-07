@@ -5,6 +5,7 @@
     home: () => (el) => window.LW.views.home(el),
     heroes: () => (el) => window.LW.views.heroes(el),
     gorilla: () => (el) => window.LW.views.gorilla(el),
+    calculators: () => (el) => window.LW.views.calculators(el),
     tactics: () => (el) => window.LW.views.tacticsDeco(el, 'tactics'),
     decorations: () => (el) => window.LW.views.tacticsDeco(el, 'decorations'),
     formations: () => (el) => window.LW.views.formations(el),
@@ -17,7 +18,7 @@
     levelup: () => (el) => window.LW.views.levelup(el)
   };
 
-  const MORE_ROUTES = new Set(['gorilla', 'tactics', 'decorations', 'formations', 'battle', 'powerups', 'desert-storm', 'seasons', 'levelup']);
+  const MORE_ROUTES = new Set(['gorilla', 'calculators', 'tactics', 'decorations', 'formations', 'advisor', 'battle', 'powerups', 'seasons', 'levelup']);
 
   const mainEl = document.getElementById('appMain');
   const drawerEl = document.getElementById('sectionDrawer');
@@ -26,12 +27,31 @@
   const toastEl = document.getElementById('toast');
   const clockTimeEl = document.getElementById('serverClockTime');
   const clockBtn = document.getElementById('serverClockBtn');
+  const themeBtn = document.getElementById('themeToggle');
   let toastTimer = null;
 
   document.querySelectorAll('[data-ico]').forEach((el) => {
     const ico = window.LW.icons[el.dataset.ico];
     if (ico) el.innerHTML = ico;
   });
+
+  // Theme Toggle (Default = Warm Stunning Light Bento like reference!)
+  function applyTheme(theme) {
+    document.documentElement.setAttribute('data-theme', theme);
+    const glyph = document.getElementById('themeGlyph');
+    if (glyph) glyph.textContent = theme === 'dark' ? '☀' : '☾';
+    try { localStorage.setItem('lw_theme_v4', theme); } catch (e) {}
+  }
+  const savedTheme = (() => {
+    try { return localStorage.getItem('lw_theme_v4') || 'light'; } catch (e) { return 'light'; }
+  })();
+  applyTheme(savedTheme);
+  if (themeBtn) {
+    themeBtn.addEventListener('click', () => {
+      const curr = document.documentElement.getAttribute('data-theme') || 'light';
+      applyTheme(curr === 'dark' ? 'light' : 'dark');
+    });
+  }
 
   window.LW.toast = function (msg) {
     toastEl.textContent = msg;
@@ -66,7 +86,7 @@
     const liveArms = document.getElementById('liveArmsVal');
     const liveSt = document.getElementById('liveServerTimeVal');
     if (liveReset) liveReset.textContent = st.resetStr;
-    if (liveArms) liveArms.textContent = `${st.armsRaceBlock} (${st.armsRaceRem})`;
+    if (liveArms) liveArms.textContent = st.armsRaceBlock;
     if (liveSt) liveSt.textContent = `${st.dayShort} ${st.timeStr}`;
 
     const modalTime = document.getElementById('modalServerClock');
@@ -88,24 +108,24 @@
       <div class="row-between">
         <div>
           <span class="eyebrow">APOCALYPSE TIME (UTC-2)</span>
-          <h3 style="margin:2px 0 0;font-family:var(--font-display);text-transform:uppercase;">Server #1821 Live Clock</h3>
+          <h3 style="margin:2px 0 0;">Server #1821 Live Clock</h3>
         </div>
         <button class="icon-btn" id="closeModalBtn" aria-label="Close">✕</button>
       </div>
 
-      <div class="card-subtle mt-12" style="text-align:center;border-color:rgba(240,180,41,0.4);">
-        <div class="text-xs text-muted">CURRENT SERVER #1821 TIME</div>
-        <div class="kpi-num text-accent mono mt-8" id="modalServerClock">${st.dayFull}, ${st.timeStr} ST</div>
-        <div class="text-xs text-muted mt-8">Daily Reset (00:00 ST) equals <strong>${st.localResetStr}</strong> in your local time</div>
+      <div class="card-indigo mt-12" style="text-align:center;">
+        <div class="tele-label">CURRENT SERVER #1821 TIME</div>
+        <div class="kpi-num mono mt-8" style="color:#fdba74;" id="modalServerClock">${st.dayFull}, ${st.timeStr} ST</div>
+        <div class="text-xs text-muted mt-8">Daily Reset (00:00 ST) = <strong>${st.localResetStr}</strong> local time</div>
       </div>
 
       <div class="grid-2 mt-12">
         <div class="card-subtle">
-          <div class="tele-label">Daily Reset Countdown</div>
+          <div class="tele-label">Daily Reset In</div>
           <div class="tele-val text-accent" id="modalResetClock">${st.resetStr}</div>
         </div>
         <div class="card-subtle">
-          <div class="tele-label">Active VS Duel Day</div>
+          <div class="tele-label">Active VS Day</div>
           <div class="tele-val">${vsToday.theme} (${vsToday.vp})</div>
         </div>
       </div>
@@ -113,7 +133,6 @@
       <div class="card-subtle mt-8">
         <div class="tele-label">Current 4-Hour Arms Race Window</div>
         <div class="tele-val" id="modalArmsClock">${st.armsRaceBlock} • next in ${st.armsRaceRem}</div>
-        <div class="text-xs text-muted mt-8">Arms Race blocks rotate every 4 hours at 00:00, 04:00, 08:00, 12:00, 16:00, and 20:00 Server Time.</div>
       </div>
     `);
   });

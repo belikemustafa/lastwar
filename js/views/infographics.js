@@ -323,17 +323,19 @@ window.LW.views.infographics = function (container) {
       subtitle: '0-10m Flanks & Hospitals • 10m+ Silo & Arsenal • 60s Steal',
       svg: `
         <svg viewBox="0 0 400 240" xmlns="http://www.w3.org/2000/svg">
-          <rect x="0" y="0" width="400" height="240" rx="8" fill="#0d131f" />
-          <rect x="160" y="20" width="80" height="200" rx="10" fill="rgba(240,180,41,0.08)" stroke="#f0b429" stroke-dasharray="4 3" />
-          <text x="200" y="14" fill="#f0b429" font-size="8.5" font-weight="900" text-anchor="middle">CENTER OPENS 10:00</text>
+          <rect x="0" y="0" width="400" height="240" rx="8" fill="#3a2212" />
+          <rect x="150" y="20" width="100" height="200" rx="10" fill="rgba(240,180,41,0.12)" stroke="#f0b429" stroke-dasharray="4 3" />
+          <text x="200" y="14" fill="#f0b429" font-size="8.5" font-weight="900" text-anchor="middle">CENTER SHIELDS DROP 10:00</text>
           ${window.LW.data.DESERT_STORM.buildings.map((b) => {
-            const isSilo = b.id === 'C1';
-            const stroke = isSilo ? '#f0b429' : b.zone === 'Center' ? '#b06bf9' : b.name.includes('Hospital') ? '#2ecc71' : '#38bdf8';
-            const r = isSilo ? 20 : 15;
+            const bx = Math.round(b.rx * 400);
+            const by = Math.round(24 + b.ry * 195);
+            const isSilo = b.kind === 'silo';
+            const stroke = isSilo ? '#f0b429' : b.kind === 'refinery' ? '#2ecc71' : b.zone === 'Center' ? '#b06bf9' : '#38bdf8';
+            const r = isSilo ? 19 : 14;
             return `
-              <circle cx="${b.x}" cy="${b.y - 2}" r="${r}" fill="#151f31" stroke="${stroke}" stroke-width="2" />
-              <text x="${b.x}" y="${b.y + 1}" fill="#ffffff" font-size="9" font-weight="900" text-anchor="middle">${b.id}</text>
-              <text x="${b.x}" y="${b.y + r + 9}" fill="#cbd5e1" font-size="7.5" text-anchor="middle">${b.name.replace('West ', '').replace('East ', '')}</text>
+              <circle cx="${bx}" cy="${by}" r="${r}" fill="#181c30" stroke="${stroke}" stroke-width="2" />
+              <text x="${bx}" y="${by + 3}" fill="#ffffff" font-size="8.5" font-weight="900" text-anchor="middle">${b.rate}</text>
+              <text x="${bx}" y="${by + r + 9}" fill="#fef3c7" font-size="7.2" font-weight="700" text-anchor="middle">${b.code}</text>
             `;
           }).join('')}
         </svg>`

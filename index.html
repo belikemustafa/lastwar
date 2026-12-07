@@ -1,10 +1,10 @@
 <!DOCTYPE html>
-<html lang="en" data-theme="dark">
+<html lang="en" data-theme="light">
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
-  <meta name="theme-color" content="#090d14" />
-  <meta name="description" content="Warzone #1821 Tactical Command HQ for Last War: Survival — Hero Cards, Overlord Gorilla, Tactics Cards, Decorations, Formations, Team Advisor, Battle Sim, Desert Storm & JPEG Infographics." />
+  <meta name="theme-color" content="#1e2136" />
+  <meta name="description" content="Warzone #1821 Companion App for Last War: Survival — Hero Cards, Overlord Gorilla, Desert Storm Battle Map Designer, Calculators, Tactics Cards, Decorations & HD JPEG Guides." />
   <meta name="apple-mobile-web-app-capable" content="yes" />
   <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
   <title>Warzone #1821 — Last War Command HQ</title>
@@ -12,54 +12,58 @@
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Chakra+Petch:wght@600;700&family=JetBrains+Mono:wght@600;700&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
   <link rel="manifest" href="manifest.json" />
-  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='12' fill='%230d131f'/%3E%3Cpolygon points='32,6 56,18 56,42 32,58 8,42 8,18' fill='%23f0b429' fill-opacity='0.16' stroke='%23f0b429' stroke-width='3'/%3E%3Ctext x='32' y='37' text-anchor='middle' font-family='system-ui,sans-serif' font-weight='900' font-size='15' fill='%23f0b429'%3E1821%3C/text%3E%3C/svg%3E" />
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='16' fill='%231e2136'/%3E%3Crect x='10' y='10' width='44' height='44' rx='12' fill='%23f97316'/%3E%3Ctext x='32' y='38' text-anchor='middle' font-family='system-ui,sans-serif' font-weight='900' font-size='15' fill='%23ffffff'%3E1821%3C/text%3E%3C/svg%3E" />
   <link rel="stylesheet" href="css/styles.css" />
 </head>
 <body>
   <div class="app-shell">
-    <!-- Top Tactical HUD Header -->
+    <!-- Top Indigo Header -->
     <header class="topbar">
       <div class="topbar-inner">
         <button class="brand" data-route="home" aria-label="Warzone 1821 Home">
           <span class="brand-emblem" aria-hidden="true">
-            <svg viewBox="0 0 36 36" width="24" height="24" fill="none">
-              <polygon points="18,2 32,9.5 32,23.5 18,34 4,23.5 4,9.5" fill="currentColor" fill-opacity="0.16" stroke="currentColor" stroke-width="2.2"/>
-              <path d="M12 12v11h5.5M20 12l2 11 2-6 2 6" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"/>
+            <svg viewBox="0 0 32 32" width="20" height="20" fill="none">
+              <path d="M16 3L28 8.5V17C28 23.5 22.8 27.8 16 30C9.2 27.8 4 23.5 4 17V8.5L16 3Z" fill="currentColor" fill-opacity="0.22" stroke="currentColor" stroke-width="2.2"/>
+              <path d="M11 12v8h4.5M18 12l1.8 8 1.8-5 1.8 5" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"/>
             </svg>
           </span>
           <span class="brand-text">
-            <strong>LAST WAR <span class="wz-tag">S1821</span></strong>
-            <small>WARZONE #1821 COMMAND</small>
+            <strong>Last War <span class="wz-tag">S1821</span></strong>
+            <small>Warzone #1821 Hub</small>
           </span>
         </button>
 
         <nav class="desktop-nav" aria-label="Primary navigation">
-          <button class="dnav-btn" data-route="home">HQ</button>
+          <button class="dnav-btn" data-route="home">Home</button>
           <button class="dnav-btn" data-route="heroes">Heroes</button>
           <button class="dnav-btn" data-route="gorilla">Gorilla</button>
-          <button class="dnav-btn" data-route="formations">Squads</button>
+          <button class="dnav-btn" data-route="desert-storm">Desert Map</button>
+          <button class="dnav-btn" data-route="calculators">Calculators</button>
+          <button class="dnav-btn" data-route="formations">Formations</button>
           <button class="dnav-btn" data-route="advisor">Advisor</button>
-          <button class="dnav-btn" data-route="battle">Battle</button>
-          <button class="dnav-btn" data-route="tactics">Cards/Deco</button>
-          <button class="dnav-btn" data-route="powerups">Power</button>
+          <button class="dnav-btn" data-route="battle">Battle Sim</button>
+          <button class="dnav-btn" data-route="tactics">Cards &amp; Deco</button>
           <button class="dnav-btn" data-route="infographics">JPEG Guides</button>
-          <button class="dnav-btn" data-route="desert-storm">Desert</button>
           <button class="dnav-btn" data-route="seasons">Seasons</button>
           <button class="dnav-btn" data-route="levelup">Level Up</button>
         </nav>
 
-        <!-- Right-Top Live Server Timer & Controls -->
+        <!-- Right-Top Live Server #1821 Clock + Theme + Menu -->
         <div class="topbar-actions">
-          <button id="serverClockBtn" class="server-clock" title="Click for Server #1821 Reset & Arms Race Timers" aria-label="Server 1821 live clock">
+          <button id="serverClockBtn" class="server-clock" title="Server #1821 Reset & Arms Race Timers" aria-label="Server 1821 live clock">
             <span class="clock-head">
               <span class="live-dot" aria-hidden="true"></span>
-              <span>S1821 TIME</span>
+              <span>S1821 ST</span>
             </span>
             <span class="clock-val" id="serverClockTime">--:--:--</span>
           </button>
 
-          <button id="menuToggle" class="icon-btn mobile-only" aria-label="Open Command Directory" title="All Modules">
-            <svg viewBox="0 0 24 24" width="19" height="19" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round">
+          <button id="themeToggle" class="icon-btn" aria-label="Switch Light or Dark theme" title="Light / Dark Mode">
+            <span id="themeGlyph">◐</span>
+          </button>
+
+          <button id="menuToggle" class="icon-btn mobile-only" aria-label="Open All Tools Directory" title="All Tools">
+            <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round">
               <line x1="4" y1="6" x2="20" y2="6"/>
               <line x1="4" y1="12" x2="20" y2="12"/>
               <line x1="4" y1="18" x2="20" y2="18"/>
@@ -68,11 +72,13 @@
         </div>
       </div>
 
-      <!-- Mobile Horizontal Tactical Strip -->
-      <div class="quick-strip" id="quickStrip" aria-label="Module switcher">
-        <button class="qpill" data-route="home">Command</button>
+      <!-- Mobile Horizontal Quick Strip -->
+      <div class="quick-strip" id="quickStrip" aria-label="Quick module switcher">
+        <button class="qpill" data-route="home">Home</button>
+        <button class="qpill" data-route="desert-storm">Desert Map</button>
         <button class="qpill" data-route="heroes">Heroes</button>
         <button class="qpill" data-route="gorilla">Gorilla</button>
+        <button class="qpill" data-route="calculators">Calculators</button>
         <button class="qpill" data-route="tactics">Tactics Cards</button>
         <button class="qpill" data-route="decorations">Decorations</button>
         <button class="qpill" data-route="formations">Formations</button>
@@ -80,7 +86,6 @@
         <button class="qpill" data-route="battle">Battle Sim</button>
         <button class="qpill" data-route="infographics">JPEG Guides</button>
         <button class="qpill" data-route="powerups">Powerups</button>
-        <button class="qpill" data-route="desert-storm">Desert Storm</button>
         <button class="qpill" data-route="seasons">Seasons 1–5</button>
         <button class="qpill" data-route="levelup">Level Up</button>
       </div>
@@ -89,55 +94,72 @@
     <!-- Main View Outlet -->
     <main id="appMain" class="main-content" tabindex="-1"></main>
 
-    <!-- Mobile Game-HUD Bottom Bar -->
+    <!-- Floating Mobile Pill Bottom Nav -->
     <nav class="bottom-nav" aria-label="Mobile navigation">
       <button class="bnav-btn" data-route="home">
         <span class="bnav-svg" data-ico="hub"></span>
-        <span>HQ</span>
+        <span>Home</span>
       </button>
       <button class="bnav-btn" data-route="heroes">
         <span class="bnav-svg" data-ico="heroes"></span>
         <span>Heroes</span>
       </button>
-      <button class="bnav-btn" data-route="advisor">
-        <span class="bnav-svg" data-ico="advisor"></span>
-        <span>My Team</span>
+      <button class="bnav-btn" data-route="desert-storm">
+        <span class="bnav-svg" data-ico="desert"></span>
+        <span>DS Map</span>
       </button>
       <button class="bnav-btn" data-route="infographics">
         <span class="bnav-svg" data-ico="infographics"></span>
-        <span>JPEG</span>
+        <span>JPEGs</span>
       </button>
       <button class="bnav-btn" id="bottomMoreBtn" data-action="open-drawer">
         <span class="bnav-svg" data-ico="more"></span>
-        <span>More</span>
+        <span>Tools</span>
       </button>
     </nav>
   </div>
 
-  <!-- Command Directory Drawer -->
+  <!-- Categorized Command Directory Drawer (Inspired by Reference Image 3!) -->
   <div id="sectionDrawer" class="drawer-backdrop" hidden>
     <div class="drawer-sheet" role="dialog" aria-modal="true" aria-label="Warzone 1821 Directory">
       <div class="sheet-handle"></div>
       <div class="drawer-header">
         <div>
           <span class="eyebrow">WARZONE #1821</span>
-          <h3>Tactical Modules</h3>
+          <h3>All Tools &amp; Guides</h3>
         </div>
         <button class="icon-btn" id="closeDrawerBtn" aria-label="Close">✕</button>
       </div>
-      <div class="drawer-grid">
-        <button class="drawer-tile" data-route="home"><span class="tile-svg" data-ico="hub"></span><strong>Command HQ</strong><small>Server 1821 &amp; Official Live</small></button>
-        <button class="drawer-tile" data-route="heroes"><span class="tile-svg" data-ico="heroes"></span><strong>Hero Cards</strong><small>31 heroes, gear &amp; S1–S5</small></button>
-        <button class="drawer-tile" data-route="gorilla"><span class="tile-svg" data-ico="powerups"></span><strong>Overlord Gorilla</strong><small>Skills, training &amp; bonds</small></button>
-        <button class="drawer-tile" data-route="tactics"><span class="tile-svg" data-ico="formations"></span><strong>Tactics Cards</strong><small>S4 PvE &amp; PvP sets</small></button>
-        <button class="drawer-tile" data-route="decorations"><span class="tile-svg" data-ico="levelup"></span><strong>Decorations</strong><small>Lv 3 DR → Skill tier list</small></button>
-        <button class="drawer-tile" data-route="formations"><span class="tile-svg" data-ico="formations"></span><strong>Formations</strong><small>Meta &amp; F2P decks</small></button>
-        <button class="drawer-tile" data-route="advisor"><span class="tile-svg" data-ico="advisor"></span><strong>Team Advisor</strong><small>Custom upgrade plan</small></button>
-        <button class="drawer-tile" data-route="battle"><span class="tile-svg" data-ico="battle"></span><strong>Battle Sim</strong><small>Custom 5v5 arena</small></button>
-        <button class="drawer-tile" data-route="infographics"><span class="tile-svg" data-ico="infographics"></span><strong>JPEG Guides</strong><small>17 HD downloadable JPEGs</small></button>
-        <button class="drawer-tile" data-route="desert-storm"><span class="tile-svg" data-ico="desert"></span><strong>Desert Storm</strong><small>11-node war map</small></button>
-        <button class="drawer-tile" data-route="seasons"><span class="tile-svg" data-ico="seasons"></span><strong>Seasons 1–5</strong><small>Loops &amp; UR promos</small></button>
-        <button class="drawer-tile" data-route="levelup"><span class="tile-svg" data-ico="levelup"></span><strong>Level Up</strong><small>VS, HQ &amp; shops</small></button>
+
+      <div class="dir-columns">
+        <div>
+          <div class="dir-cat-title">Calculators</div>
+          <button class="dir-link" data-route="calculators"><span>Weapon Shards (EW)</span><span>→</span></button>
+          <button class="dir-link" data-route="calculators"><span>Hero EXP Calculator</span><span>→</span></button>
+          <button class="dir-link" data-route="calculators"><span>Overlord Calculator</span><span>→</span></button>
+          <button class="dir-link" data-route="calculators"><span>Unit X (T10) Tracker</span><span>→</span></button>
+          <button class="dir-link" data-route="powerups"><span>Powerups Simulator</span><span>→</span></button>
+
+          <div class="dir-cat-title mt-12">References</div>
+          <button class="dir-link" data-route="heroes"><span>All 31 Hero Cards</span><span>→</span></button>
+          <button class="dir-link" data-route="gorilla"><span>Overlord Gorilla</span><span>→</span></button>
+          <button class="dir-link" data-route="tactics"><span>Tactics Cards (S4+)</span><span>→</span></button>
+          <button class="dir-link" data-route="decorations"><span>Decorations Priority</span><span>→</span></button>
+        </div>
+
+        <div>
+          <div class="dir-cat-title">Planners</div>
+          <button class="dir-link" data-route="desert-storm"><span>Desert Storm Map</span><span>→</span></button>
+          <button class="dir-link" data-route="advisor"><span>My Team Advisor</span><span>→</span></button>
+          <button class="dir-link" data-route="battle"><span>5v5 Battle Sim</span><span>→</span></button>
+          <button class="dir-link" data-route="formations"><span>Best Formations</span><span>→</span></button>
+          <button class="dir-link" data-route="levelup"><span>VS &amp; HQ Planner</span><span>→</span></button>
+
+          <div class="dir-cat-title mt-12">Downloads &amp; Seasons</div>
+          <button class="dir-link" data-route="infographics"><span>JPEG Infographics</span><span>→</span></button>
+          <button class="dir-link" data-route="seasons"><span>Season 1–5 Guides</span><span>→</span></button>
+          <button class="dir-link" data-route="home"><span>Official Live Feed</span><span>→</span></button>
+        </div>
       </div>
     </div>
   </div>
@@ -175,6 +197,7 @@
   <script defer src="js/views/heroes.js"></script>
   <script defer src="js/views/gorilla.js"></script>
   <script defer src="js/views/tacticsDeco.js"></script>
+  <script defer src="js/views/calculators.js"></script>
   <script defer src="js/views/formations.js"></script>
   <script defer src="js/views/advisor.js"></script>
   <script defer src="js/views/battle.js"></script>
