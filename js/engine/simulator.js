@@ -85,6 +85,7 @@ window.LW.engine.simulateBattle = function (teamAConfig, teamBConfig) {
       aura,
       estPowerM: est.totalMillions,
       droneLevel: cfg.droneLevel || 60,
+      hasGorilla: !!cfg.hasGorilla,
       units
     };
   }
@@ -213,6 +214,32 @@ window.LW.engine.simulateBattle = function (teamAConfig, teamBConfig) {
     const aliveA = sideA.units.filter((u) => u.hp > 0);
     const aliveB = sideB.units.filter((u) => u.hp > 0);
     if (!aliveA.length || !aliveB.length) break;
+
+    // Overlord Gorilla Brutal Roar & Furious Hunt on rounds 4, 8, 12, 16!
+    if (round % 4 === 0) {
+      [
+        { team: sideA, enemy: sideB, cls: 'team-a' },
+        { team: sideB, enemy: sideA, cls: 'team-b' }
+      ].forEach(({ team, enemy, cls }) => {
+        if (!team.hasGorilla) return;
+        const targets = enemy.units.filter((u) => u.hp > 0);
+        if (!targets.length) return;
+        const roarDmg = Math.round((1350 + team.droneLevel * 28) * rand());
+        let sum = 0;
+        targets.forEach((t) => {
+          t.atk = Math.max(200, Math.round(t.atk * 0.94)); // Brutal Roar debuff!
+          const hit = Math.min(t.hp, roarDmg);
+          t.hp -= hit;
+          t.dmgTaken += hit;
+          sum += hit;
+        });
+        logs.push({
+          round,
+          side: cls,
+          text: `OVERLORD GORILLA (${team.name}) unleashed BRUTAL ROAR (-6% enemy ATK) & dealt ${sum.toLocaleString()} AoE shockwave damage!`
+        });
+      });
+    }
 
     // Tactical Drone strikes on rounds 3, 6, 9, 12, 15
     if (round % 3 === 0) {

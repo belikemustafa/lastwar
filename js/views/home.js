@@ -66,9 +66,9 @@ window.LW.views.home = function (container) {
 
         <button class="ribbon-pink" data-route="infographics" style="text-align:left;width:100%;">
           <div>
-            <div style="font-size:0.66rem;font-weight:800;letter-spacing:0.08em;opacity:0.9;">ALLIANCE MEDIA VAULT</div>
+            <div style="font-size:0.66rem;font-weight:800;letter-spacing:0.08em;opacity:0.9;">PRO ALLIANCE MEDIA VAULT</div>
             <strong style="font-size:1rem;">HD JPEG Infographics</strong>
-            <div class="text-xs" style="opacity:0.92;">17 guides ready for chat</div>
+            <div class="text-xs" style="opacity:0.92;">11 detailed pro charts ready to save</div>
           </div>
           <span style="background:rgba(255,255,255,0.26);padding:7px 12px;border-radius:999px;font-weight:800;font-size:0.76rem;">Save →</span>
         </button>
@@ -88,15 +88,71 @@ window.LW.views.home = function (container) {
       <button class="bento-tile" data-route="desert-storm">
         <div class="bento-art bg-peach"><img src="assets/img/ds-silo.png" alt="Desert Storm Silo" style="object-fit:contain;box-shadow:none;" /></div>
         <strong>Desert Storm Map</strong>
-        <small>20-player roster, Team A/B &amp; HD JPEG</small>
+        <small>100% editable hospitals, pawns, tactics &amp; JPEG</small>
         <div class="bento-foot"><span class="text-xs text-muted">11 Nodes</span><span class="bento-pill">Design</span></div>
+      </button>
+
+      <button class="bento-tile" data-route="events">
+        <div class="bento-art bg-pink"><img src="assets/img/guides/vs-6day-matrix.jpg" alt="Events & Shop Guide" /></div>
+        <strong>Events &amp; Shops</strong>
+        <small>Best buys in Glitter, Black Market &amp; VS</small>
+        <div class="bento-foot"><span class="text-xs text-muted">8 Events</span><span class="bento-pill">Buy List</span></div>
+      </button>
+
+      <button class="bento-tile" data-route="professions">
+        <div class="bento-art bg-mint"><img src="assets/img/guides/prof-engineer.jpg" alt="Engineer Skill Tree" /></div>
+        <strong>Skill Trees (S7)</strong>
+        <small>Engineer &amp; War Leader Lv 1–100 charts</small>
+        <div class="bento-foot"><span class="text-xs text-muted">Green/Red</span><span class="bento-pill">Trees</span></div>
+      </button>
+
+      <button class="bento-tile" data-route="survivors">
+        <div class="bento-art bg-sky"><img src="assets/img/guides/survivor-alliance-hub.jpg" alt="Survivor Guide" /></div>
+        <strong>Survivor Guide</strong>
+        <small>Alliance Hub 2× math, Taylor &amp; slots</small>
+        <div class="bento-foot"><span class="text-xs text-muted">Hub Calc</span><span class="bento-pill">Guide</span></div>
+      </button>
+
+      <button class="bento-tile" data-route="drone">
+        <div class="bento-art bg-lilac"><img src="assets/img/guides/drone-tactics-board.jpg" alt="Drone Tactics & Gear Board" /></div>
+        <strong>Drone &amp; Gear</strong>
+        <small>Tank/Air/Missile chips &amp; Mythic pip board</small>
+        <div class="bento-foot"><span class="text-xs text-muted">3 Classes</span><span class="bento-pill">Board</span></div>
+      </button>
+
+      <button class="bento-tile" data-route="calculators">
+        <div class="bento-art bg-sky"><span class="bento-svg">${ico.powerups}</span></div>
+        <strong>Calculators (7)</strong>
+        <small>Shards, Gear Ore, Drone, EW, EXP &amp; T10</small>
+        <div class="bento-foot"><span class="text-xs text-muted">7 Tools</span><span class="bento-pill">Calc</span></div>
       </button>
 
       <button class="bento-tile" data-route="gorilla">
         <div class="bento-art bg-pink"><img src="assets/img/gorilla.jpg" alt="Overlord Gorilla" /></div>
         <strong>Overlord Gorilla</strong>
-        <small>Rookie I costs, skills &amp; bonds</small>
-        <div class="bento-foot"><span class="text-xs text-muted">Season 2+</span><span class="bento-pill">Open</span></div>
+        <small>Rookie I costs, skills &amp; squad deployment</small>
+        <div class="bento-foot"><span class="text-xs text-muted">6th Slot</span><span class="bento-pill">Open</span></div>
+      </button>
+
+      <button class="bento-tile" data-route="formations">
+        <div class="bento-art bg-sky"><img src="assets/img/hero-dva.jpg" alt="Formations" /></div>
+        <strong>Best Formations</strong>
+        <small>Tank, Air, Missile + Overlord companion</small>
+        <div class="bento-foot"><span class="text-xs text-muted">5+1 Decks</span><span class="bento-pill">Decks</span></div>
+      </button>
+
+      <button class="bento-tile" data-route="battle">
+        <div class="bento-art bg-lilac"><img src="assets/img/hero-tesla.jpg" alt="Battle Sim" /></div>
+        <strong>5v5 Battle Sim</strong>
+        <small>Heroes + Overlord Brutal Roar combat log</small>
+        <div class="bento-foot"><span class="text-xs text-muted">Arena</span><span class="bento-pill">Fight</span></div>
+      </button>
+
+      <button class="bento-tile" data-route="tactics">
+        <div class="bento-art bg-amber"><img src="assets/img/guides/decorations-guide.jpg" alt="Tactics & Deco" /></div>
+        <strong>Cards &amp; Decos</strong>
+        <small>S4 Tactics Sets &amp; Pro Lv 3 Deco Chart</small>
+        <div class="bento-foot"><span class="text-xs text-muted">Priority</span><span class="bento-pill">Guide</span></div>
       </button>
 
       <button class="bento-tile" data-route="seasons">
@@ -104,34 +160,6 @@ window.LW.views.home = function (container) {
         <strong>Seasons S0–S7</strong>
         <small>Live S6 Rainforest &amp; New S7 Golden Realm</small>
         <div class="bento-foot"><span class="text-xs text-muted">S6 / S7 Live</span><span class="bento-pill">Maps</span></div>
-      </button>
-
-      <button class="bento-tile" data-route="formations">
-        <div class="bento-art bg-sky"><img src="assets/img/hero-dva.jpg" alt="Formations" /></div>
-        <strong>Best Formations</strong>
-        <small>Meta Tank, Air, Missile &amp; F2P decks</small>
-        <div class="bento-foot"><span class="text-xs text-muted">2F / 3B</span><span class="bento-pill">Decks</span></div>
-      </button>
-
-      <button class="bento-tile" data-route="battle">
-        <div class="bento-art bg-lilac"><img src="assets/img/hero-tesla.jpg" alt="Battle Sim" /></div>
-        <strong>5v5 Battle Sim</strong>
-        <small>Real portraits, counters &amp; combat log</small>
-        <div class="bento-foot"><span class="text-xs text-muted">Arena</span><span class="bento-pill">Fight</span></div>
-      </button>
-
-      <button class="bento-tile" data-route="calculators">
-        <div class="bento-art bg-sky"><span class="bento-svg">${ico.powerups}</span></div>
-        <strong>Calculators</strong>
-        <small>EW Shards, Hero EXP, Gorilla &amp; T10</small>
-        <div class="bento-foot"><span class="text-xs text-muted">4 Tools</span><span class="bento-pill">Calc</span></div>
-      </button>
-
-      <button class="bento-tile" data-route="tactics">
-        <div class="bento-art bg-amber"><img src="assets/img/gear-railgun.svg" alt="Tactics & Deco" /></div>
-        <strong>Cards &amp; Decos</strong>
-        <small>S4 Tactics Sets &amp; Lv 3 Deco Tier List</small>
-        <div class="bento-foot"><span class="text-xs text-muted">Priority</span><span class="bento-pill">Guide</span></div>
       </button>
     </div>
 

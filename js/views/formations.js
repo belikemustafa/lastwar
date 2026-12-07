@@ -38,6 +38,18 @@ window.LW.views.formations = function (container) {
           <div class="pitch-front">${f.front.map(renderSlot).join('')}</div>
           <div class="pitch-row-label" style="margin-top:4px;">Back Row — 3 DPS / Support</div>
           <div class="pitch-back">${f.back.map(renderSlot).join('')}</div>
+
+          <!-- 6th Squad Companion Slot: Overlord Gorilla -->
+          <div class="overlord-slot-bar mt-8">
+            <img src="assets/img/gorilla.jpg" alt="Overlord Gorilla" />
+            <div style="flex:1;min-width:0;">
+              <div class="row-between">
+                <strong class="text-xs">COMPANION SLOT: OVERLORD GORILLA</strong>
+                <span class="badge badge-ur">S2+ SQUAD 1</span>
+              </div>
+              <div class="text-xs text-muted">Deploy at Rookie Partner I • Max <strong>Brutal Roar</strong> (#1) → <strong>Overlord's Armor</strong> (#2)</div>
+            </div>
+          </div>
         </div>
 
         <p class="text-sm mt-12 mb-0">${f.why}</p>
@@ -60,6 +72,7 @@ window.LW.views.formations = function (container) {
         <div class="row-wrap mt-12">
           <button class="btn btn-primary btn-sm" data-sim-formation="${f.id}">${ico.battle} Test in Battle Sim</button>
           <button class="btn btn-secondary btn-sm" data-load-advisor="${f.id}">${ico.advisor} Load in Advisor</button>
+          <button class="btn btn-secondary btn-sm" data-route="drone">Gear &amp; Drone Board</button>
         </div>
       </article>
     `).join('');
@@ -71,7 +84,7 @@ window.LW.views.formations = function (container) {
         window.LW.tempBattlePresetA = [...f.front, ...f.back];
         window.LW.tempBattlePresetNameA = f.name.split('(')[0].trim();
         window.LW.navigate('battle');
-        window.LW.toast(`Loaded ${f.name.split('(')[0].trim()} as Team A`);
+        window.LW.toast(`Loaded ${f.name.split('(')[0].trim()} + Overlord as Team A`);
       });
     });
 
@@ -88,17 +101,17 @@ window.LW.views.formations = function (container) {
 
   container.innerHTML = `
     <div class="page-head">
-      <span class="eyebrow">REAL HERO DEPLOYMENT DECKS</span>
+      <span class="eyebrow">SQUAD DEPLOYMENT + OVERLORD COMPANION</span>
       <h1>Best Team Formations</h1>
-      <p>Proven PvP, Hybrid, F2P, and World Boss squad layouts showing real in-game hero portraits and 2-Front / 3-Back counters.</p>
+      <p>Proven PvP, Hybrid, F2P, and World Boss decks featuring real hero portraits + Overlord Gorilla companion slot.</p>
     </div>
 
     <div class="card-indigo" style="margin-bottom:14px;">
       <span class="badge" style="background:rgba(249,115,22,0.24);color:#fdba74;">SERVER #1821 BUILD ORDER</span>
       <div class="text-xs text-muted mt-8">
         <strong>Stage 1 (Pre-Season → S1):</strong> Max <strong>Mono-Tank</strong> first (Kimberly + Murphy carry everything).<br/>
-        <strong>Stage 2 (Season 2 → S3):</strong> Transition to <strong>Mono-Aircraft</strong> to dominate Tank servers.<br/>
-        <strong>Stage 3 (Season 4–7):</strong> Build <strong>Mono-Missile</strong> + Awaken S6/S7 Carries &amp; Defenders.
+        <strong>Stage 2 (Season 2 → S3):</strong> Deploy <strong>Overlord Gorilla</strong> in Squad 1 &amp; build <strong>Mono-Aircraft</strong>.<br/>
+        <strong>Stage 3 (Season 4–7):</strong> Add <strong>Mono-Missile</strong> + S6/S7 Hero Awakenings.
       </div>
     </div>
 

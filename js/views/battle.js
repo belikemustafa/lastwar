@@ -20,7 +20,7 @@ window.LW.views.battle = function (container) {
       troopTier,
       droneLevel,
       techBonus: 15,
-      hasGorilla: false,
+      hasGorilla: true,
       slots: ids.map((id) => ({ heroId: id, stars, level, ew }))
     };
   }
@@ -98,11 +98,15 @@ window.LW.views.battle = function (container) {
         </div>
       </div>
 
-      <div class="row-wrap mt-8">
-        <label class="text-xs" style="display:flex;align-items:center;gap:6px;cursor:pointer;">
-          <input type="checkbox" id="edGorilla" ${team.hasGorilla ? 'checked' : ''} />
-          <span>Overlord Gorilla Deployed (+8% Combat Stats)</span>
-        </label>
+      <div class="overlord-slot-bar mt-12">
+        <img src="assets/img/gorilla.jpg" alt="Overlord Gorilla" />
+        <div style="flex:1;min-width:0;">
+          <label class="text-xs" style="display:flex;align-items:center;gap:7px;cursor:pointer;font-weight:800;">
+            <input type="checkbox" id="edGorilla" ${team.hasGorilla ? 'checked' : ''} />
+            <span>6th Slot: Overlord Gorilla Deployed</span>
+          </label>
+          <div class="text-xs text-muted">+8% Combat Stats &amp; casts Brutal Roar AoE (-6% Enemy ATK) every 4 rounds</div>
+        </div>
       </div>
 
       <div class="stack mt-12" style="gap:7px;">
@@ -222,6 +226,12 @@ window.LW.views.battle = function (container) {
               <strong style="color:var(--info);">Team A: ${res.sideA.name}</strong>
               <span class="badge badge-muted mono">${res.sideA.hpPct}% HP</span>
             </div>
+            ${teamA.hasGorilla ? `
+              <div class="overlord-slot-bar" style="margin-bottom:7px;padding:6px 9px;">
+                <img src="assets/img/gorilla.jpg" alt="Overlord Gorilla" style="width:32px;height:32px;border-radius:8px;" />
+                <div class="text-xs"><strong>Overlord Gorilla Active</strong> <span class="text-muted">• Brutal Roar +8% Stats</span></div>
+              </div>
+            ` : ''}
             <div class="stack" style="gap:7px;">${renderUnitList(res.sideA, 'bar-cyan')}</div>
           </div>
 
@@ -230,6 +240,12 @@ window.LW.views.battle = function (container) {
               <strong style="color:var(--danger);">Team B: ${res.sideB.name}</strong>
               <span class="badge badge-muted mono">${res.sideB.hpPct}% HP</span>
             </div>
+            ${teamB.hasGorilla ? `
+              <div class="overlord-slot-bar" style="margin-bottom:7px;padding:6px 9px;">
+                <img src="assets/img/gorilla.jpg" alt="Overlord Gorilla" style="width:32px;height:32px;border-radius:8px;" />
+                <div class="text-xs"><strong>Overlord Gorilla Active</strong> <span class="text-muted">• Brutal Roar +8% Stats</span></div>
+              </div>
+            ` : ''}
             <div class="stack" style="gap:7px;">${renderUnitList(res.sideB, 'bar-rose')}</div>
           </div>
         </div>

@@ -58,10 +58,15 @@ window.LW.views.tacticsDeco = function (container, initialTab) {
       `;
     } else {
       out.innerHTML = `
-        <div class="card" style="border-color:rgba(240,180,41,0.45);margin-bottom:14px;">
-          <span class="eyebrow">GLOBAL PASSIVE STATS — EVEN IN INVENTORY</span>
-          <h3 style="margin:4px 0 6px;font-family:var(--font-display);text-transform:uppercase;">The Golden Level 3 Rule</h3>
-          <p class="text-xs text-muted mt-0 mb-0">${deco.goldenRule}</p>
+        <div class="card" style="margin-bottom:14px;">
+          <span class="eyebrow">VISUAL TIER CHART — UNIVERSAL DECOR COMPONENTS</span>
+          <h3 style="margin:4px 0 6px;font-size:1.1rem;">UR Decorations Priority Guide (Lv 3 Rule)</h3>
+          <p class="text-xs text-muted mt-0">${deco.goldenRule}</p>
+          <img src="assets/img/guides/decorations-guide.jpg" alt="Decorations Priority Tier Chart" style="width:100%;border-radius:14px;margin-top:10px;" />
+          <div class="dl-bar">
+            <span class="text-xs text-muted">Avoid Universal Components on HP/ATK/DEF &amp; Monster Decos!</span>
+            <a class="btn btn-primary btn-sm" href="assets/img/guides/decorations-guide.jpg" download="s1821-decorations-guide.jpg" style="text-decoration:none;">Download JPEG</a>
+          </div>
         </div>
 
         <h2 class="section-title"><span class="st-text">Decoration Priority Tier List</span> <small>STRICT ORDER</small></h2>

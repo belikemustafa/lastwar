@@ -911,6 +911,135 @@ input[type="range"] { width: 100%; accent-color: var(--accent); height: 26px; cu
 .hero-emblem.type-Aircraft { background: var(--air-bg); color: var(--air); }
 .hero-emblem.type-Missile { background: var(--missile-bg); color: var(--missile); }
 
+/* 6th Squad Companion Slot: Overlord Gorilla */
+.overlord-slot-bar {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 9px 11px;
+  border-radius: 14px;
+  background: linear-gradient(135deg, rgba(249, 115, 22, 0.12), rgba(245, 158, 11, 0.06));
+  border: 1.5px solid rgba(249, 115, 22, 0.42);
+}
+.overlord-slot-bar img {
+  width: 44px;
+  height: 44px;
+  border-radius: 11px;
+  object-fit: cover;
+  border: 2px solid #f97316;
+  flex-shrink: 0;
+  background: #141828;
+}
+
+/* 5-Hero Squad Mythic & Gold Lv.40 Star-Pip Gear Board */
+.gear-board-row {
+  display: flex;
+  align-items: center;
+  gap: 9px;
+  padding: 8px;
+  border-radius: 14px;
+  background: var(--bg-panel-2);
+  border: 1px solid var(--line);
+}
+.gbr-hero {
+  width: 58px;
+  flex-shrink: 0;
+  text-align: center;
+  position: relative;
+}
+.gbr-hero img {
+  width: 54px;
+  height: 54px;
+  border-radius: 11px;
+  object-fit: cover;
+  border: 2px solid #f59e0b;
+  background: #141828;
+  display: block;
+  margin: 0 auto;
+}
+.gbr-lv {
+  display: inline-block;
+  margin-top: -12px;
+  position: relative;
+  z-index: 2;
+  background: #111626;
+  color: #fde68a;
+  font-size: 0.58rem;
+  font-weight: 800;
+  padding: 1px 5px;
+  border-radius: 5px;
+  border: 1px solid rgba(245, 158, 11, 0.6);
+}
+.gbr-name {
+  font-size: 0.66rem;
+  font-weight: 800;
+  margin-top: 2px;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+.gbr-slots {
+  flex: 1;
+  min-width: 0;
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 6px;
+}
+.gbr-card {
+  border-radius: 10px;
+  padding: 4px 3px 5px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 3px;
+  position: relative;
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.28), 0 2px 6px rgba(0, 0, 0, 0.14);
+}
+.gbr-card.is-gold {
+  background: linear-gradient(180deg, #f29d41 0%, #c86a23 70%, #7c3b13 100%);
+  border: 1.5px solid #fbbf24;
+}
+.gbr-card.is-mythic {
+  background: linear-gradient(180deg, #f44d5b 0%, #c81e31 70%, #7a101d 100%);
+  border: 1.5px solid #fda4af;
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.35), 0 0 10px rgba(244, 63, 94, 0.28);
+}
+.gbr-card-lv {
+  font-family: var(--font-mono);
+  font-size: 0.58rem;
+  font-weight: 900;
+  color: #ffffff;
+  text-shadow: 0 1px 2px rgba(0, 0, 0, 0.65);
+  line-height: 1;
+}
+.gbr-card img {
+  width: 34px;
+  height: 34px;
+  object-fit: contain;
+  filter: drop-shadow(0 2px 3px rgba(0, 0, 0, 0.45));
+}
+.gbr-pips {
+  width: 100%;
+  background: rgba(15, 12, 10, 0.56);
+  border-radius: 5px;
+  padding: 3px 2px;
+  display: flex;
+  justify-content: center;
+  gap: 2px;
+}
+.gbr-pips .pip {
+  width: 7px;
+  height: 7px;
+  border-radius: 2px;
+  background: rgba(255, 255, 255, 0.18);
+  border: 1px solid rgba(255, 255, 255, 0.25);
+}
+.gbr-pips .pip.on {
+  background: linear-gradient(180deg, #fef08a 0%, #f59e0b 100%);
+  border-color: #fef9c3;
+  box-shadow: 0 0 4px rgba(251, 191, 36, 0.75);
+}
+
 /* ---------- Progress Bars & Battle Arena ---------- */
 .bar-track { height: 8px; border-radius: 999px; background: var(--bg-inset); overflow: hidden; }
 .bar-fill { height: 100%; border-radius: 999px; transition: width 0.3s ease; }

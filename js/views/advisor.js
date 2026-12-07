@@ -180,26 +180,43 @@ window.LW.views.advisor = function (container) {
         </div>
       </div>
 
-      <strong style="display:block;margin:16px 0 8px;font-family:var(--font-display);text-transform:uppercase;">2. Squad Roster (5 Slots)</strong>
+      <strong style="display:block;margin:16px 0 8px;font-family:var(--font-display);text-transform:uppercase;">2. Squad Roster (5 Heroes + Overlord Companion)</strong>
       <div class="stack" style="gap:8px;">
-        ${config.slots.map((slot, i) => `
-          <div class="card-subtle">
-            <div class="eyebrow" style="margin-bottom:6px;">${slotLabels[i]}</div>
-            <div class="grid-2" style="gap:8px;">
-              <select class="select slot-hero" data-idx="${i}">
-                ${heroOptions(slot.heroId)}
-              </select>
-              <div style="display:grid;grid-template-columns:1fr 1fr 1fr;gap:5px;">
-                <select class="select slot-stars mono" data-idx="${i}" aria-label="Stars" style="padding:6px;">
-                  ${[1, 2, 3, 4, 5].map((st) => `<option value="${st}" ${slot.stars === st ? 'selected' : ''}>${st}★</option>`).join('')}
-                </select>
-                <input type="number" class="input slot-lv mono" data-idx="${i}" min="1" max="175" value="${slot.level}" aria-label="Level" style="padding:6px;" />
-                <input type="number" class="input slot-ew mono" data-idx="${i}" min="0" max="30" value="${slot.ew || 0}" aria-label="Exclusive Weapon Level" style="padding:6px;" />
+        ${config.slots.map((slot, i) => {
+          const h = window.LW.data.getHeroById(slot.heroId);
+          return `
+            <div class="card-subtle" style="display:flex;align-items:center;gap:10px;">
+              <img class="adv-slot-img" data-idx="${i}" src="${h ? h.portrait : 'assets/img/hero-kimberly.jpg'}" alt="${h ? h.name : 'Hero'}" style="width:48px;height:48px;border-radius:11px;object-fit:cover;flex-shrink:0;border:2px solid var(--line-strong);" />
+              <div style="flex:1;min-width:0;">
+                <div class="eyebrow" style="margin-bottom:5px;">${slotLabels[i]}</div>
+                <div class="grid-2" style="gap:8px;">
+                  <select class="select slot-hero" data-idx="${i}">
+                    ${heroOptions(slot.heroId)}
+                  </select>
+                  <div style="display:grid;grid-template-columns:1fr 1fr 1fr;gap:5px;">
+                    <select class="select slot-stars mono" data-idx="${i}" aria-label="Stars" style="padding:6px;">
+                      ${[1, 2, 3, 4, 5].map((st) => `<option value="${st}" ${slot.stars === st ? 'selected' : ''}>${st}★</option>`).join('')}
+                    </select>
+                    <input type="number" class="input slot-lv mono" data-idx="${i}" min="1" max="175" value="${slot.level}" aria-label="Level" style="padding:6px;" />
+                    <input type="number" class="input slot-ew mono" data-idx="${i}" min="0" max="30" value="${slot.ew || 0}" aria-label="Exclusive Weapon Level" style="padding:6px;" />
+                  </div>
+                </div>
+                <div class="text-xs text-dim mono" style="margin-top:4px;">FIELDS: STARS • HERO LV • EW LV (0–30)</div>
               </div>
             </div>
-            <div class="text-xs text-dim mono" style="margin-top:4px;">FIELDS: STARS • HERO LV • EW LV (0–30)</div>
+          `;
+        }).join('')}
+
+        <div class="overlord-slot-bar" id="advGorillaBar">
+          <img src="assets/img/gorilla.jpg" alt="Overlord Gorilla" />
+          <div style="flex:1;min-width:0;">
+            <div class="row-between">
+              <strong class="text-xs">6TH SLOT: OVERLORD GORILLA</strong>
+              <span class="badge ${config.hasGorilla ? 'badge-success' : 'badge-muted'}" id="advGorillaBadge">${config.hasGorilla ? 'DEPLOYED' : 'NOT DEPLOYED'}</span>
+            </div>
+            <div class="text-xs text-muted">Toggle in Account Parameters above (Rookie Partner I unlocks in Season 2+).</div>
           </div>
-        `).join('')}
+        </div>
       </div>
     </div>
 
@@ -212,9 +229,23 @@ window.LW.views.advisor = function (container) {
   bindVal('#advTroop', (v) => { config.troopTier = v; });
   bindVal('#advGear', (v) => { config.gearTier = v; });
   bindVal('#advDrone', (v) => { config.droneLevel = Math.max(1, Math.min(200, Number(v) || 50)); });
-  bindVal('#advGorilla', (v) => { config.hasGorilla = v === 'yes'; });
+  bindVal('#advGorilla', (v) => {
+    config.hasGorilla = v === 'yes';
+    const b = container.querySelector('#advGorillaBadge');
+    if (b) {
+      b.textContent = config.hasGorilla ? 'DEPLOYED' : 'NOT DEPLOYED';
+      b.className = `badge ${config.hasGorilla ? 'badge-success' : 'badge-muted'}`;
+    }
+  });
 
-  container.querySelectorAll('.slot-hero').forEach((el) => el.addEventListener('change', (e) => { config.slots[Number(e.target.dataset.idx)].heroId = e.target.value; renderReport(); }));
+  container.querySelectorAll('.slot-hero').forEach((el) => el.addEventListener('change', (e) => {
+    const idx = Number(e.target.dataset.idx);
+    config.slots[idx].heroId = e.target.value;
+    const h = window.LW.data.getHeroById(e.target.value);
+    const img = container.querySelector(`.adv-slot-img[data-idx="${idx}"]`);
+    if (img && h) { img.src = h.portrait; img.alt = h.name; }
+    renderReport();
+  }));
   container.querySelectorAll('.slot-stars').forEach((el) => el.addEventListener('change', (e) => { config.slots[Number(e.target.dataset.idx)].stars = Number(e.target.value); renderReport(); }));
   container.querySelectorAll('.slot-lv').forEach((el) => el.addEventListener('change', (e) => { config.slots[Number(e.target.dataset.idx)].level = Math.max(1, Math.min(175, Number(e.target.value) || 100)); renderReport(); }));
   container.querySelectorAll('.slot-ew').forEach((el) => el.addEventListener('change', (e) => { config.slots[Number(e.target.dataset.idx)].ew = Math.max(0, Math.min(30, Number(e.target.value) || 0)); renderReport(); }));

@@ -1,4 +1,4 @@
-const CACHE_NAME = 'lastwar-hq-s1821-v5';
+const CACHE_NAME = 'lastwar-hq-s1821-v6';
 const ASSETS = [
   './',
   './index.html',
@@ -29,6 +29,10 @@ const ASSETS = [
   './js/views/powerups.js',
   './js/views/infographics.js',
   './js/views/desertStorm.js',
+  './js/views/events.js',
+  './js/views/professions.js',
+  './js/views/survivors.js',
+  './js/views/droneTactics.js',
   './js/views/seasons.js',
   './js/views/levelup.js',
   './js/app.js'

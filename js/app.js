@@ -14,11 +14,15 @@
     powerups: () => (el) => window.LW.views.powerups(el),
     infographics: () => (el) => window.LW.views.infographics(el),
     'desert-storm': () => (el) => window.LW.views.desertStorm(el),
+    events: () => (el) => window.LW.views.events(el),
+    professions: () => (el) => window.LW.views.professions(el),
+    survivors: () => (el) => window.LW.views.survivors(el),
+    drone: () => (el) => window.LW.views.droneTactics(el),
     seasons: () => (el) => window.LW.views.seasons(el),
     levelup: () => (el) => window.LW.views.levelup(el)
   };
 
-  const MORE_ROUTES = new Set(['gorilla', 'calculators', 'tactics', 'decorations', 'formations', 'advisor', 'battle', 'powerups', 'seasons', 'levelup']);
+  const MORE_ROUTES = new Set(['gorilla', 'calculators', 'tactics', 'decorations', 'formations', 'advisor', 'battle', 'powerups', 'events', 'professions', 'survivors', 'drone', 'seasons', 'levelup']);
 
   const mainEl = document.getElementById('appMain');
   const drawerEl = document.getElementById('sectionDrawer');
