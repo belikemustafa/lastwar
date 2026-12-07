@@ -14,15 +14,22 @@
     levelup: () => window.LW.views.levelup
   };
 
-  const GUIDE_ROUTES = new Set(['formations', 'powerups', 'infographics', 'desert-storm', 'seasons', 'levelup']);
+  const INTEL_ROUTES = new Set(['formations', 'powerups', 'infographics', 'desert-storm', 'seasons', 'levelup']);
 
   const mainEl = document.getElementById('appMain');
   const drawerEl = document.getElementById('sectionDrawer');
   const modalBackdrop = document.getElementById('modalBackdrop');
   const modalContent = document.getElementById('modalContent');
   const toastEl = document.getElementById('toast');
-  const themeBtn = document.getElementById('themeToggle');
+  const clockTimeEl = document.getElementById('serverClockTime');
+  const clockBtn = document.getElementById('serverClockBtn');
   let toastTimer = null;
+
+  // Hydrate static SVG icons in bottom nav and drawer
+  document.querySelectorAll('[data-ico]').forEach((el) => {
+    const ico = window.LW.icons[el.dataset.ico];
+    if (ico) el.innerHTML = ico;
+  });
 
   // ---------- Toast ----------
   window.LW.toast = function (msg) {
@@ -50,6 +57,68 @@
     if (e.target === modalBackdrop) window.LW.closeModal();
   });
 
+  // ---------- Live Server #1821 Clock (UTC-2 Apocalypse Time) ----------
+  function tickServerClock() {
+    const st = window.LW.getServerTime();
+    if (clockTimeEl) clockTimeEl.textContent = st.timeStr;
+
+    // Live-update any telemetry widgets currently on screen
+    const liveReset = document.getElementById('liveResetVal');
+    const liveArms = document.getElementById('liveArmsVal');
+    const liveSt = document.getElementById('liveServerTimeVal');
+    if (liveReset) liveReset.textContent = st.resetStr;
+    if (liveArms) liveArms.textContent = `${st.armsRaceBlock} (${st.armsRaceRem})`;
+    if (liveSt) liveSt.textContent = `${st.dayShort} ${st.timeStr}`;
+
+    const modalTime = document.getElementById('modalServerClock');
+    const modalReset = document.getElementById('modalResetClock');
+    const modalArms = document.getElementById('modalArmsClock');
+    if (modalTime) modalTime.textContent = `${st.dayFull}, ${st.timeStr} ST`;
+    if (modalReset) modalReset.textContent = st.resetStr;
+    if (modalArms) modalArms.textContent = `${st.armsRaceBlock} • next in ${st.armsRaceRem}`;
+  }
+
+  tickServerClock();
+  setInterval(tickServerClock, 1000);
+
+  clockBtn.addEventListener('click', () => {
+    const st = window.LW.getServerTime();
+    const vsToday = window.LW.data.VS_SCHEDULE.find((d) => d.dayIndex === st.dayIndex) || window.LW.data.VS_SCHEDULE[0];
+    window.LW.openModal(`
+      <div class="sheet-handle"></div>
+      <div class="row-between">
+        <div>
+          <span class="eyebrow">APOCALYPSE TIME (UTC-2)</span>
+          <h3 style="margin:2px 0 0;font-family:var(--font-display);text-transform:uppercase;">Server #1821 Live Clock</h3>
+        </div>
+        <button class="icon-btn" id="closeModalBtn" aria-label="Close">✕</button>
+      </div>
+
+      <div class="card-subtle mt-12" style="text-align:center;border-color:rgba(240,180,41,0.4);">
+        <div class="text-xs text-muted">CURRENT SERVER #1821 TIME</div>
+        <div class="kpi-num text-accent mono mt-8" id="modalServerClock">${st.dayFull}, ${st.timeStr} ST</div>
+        <div class="text-xs text-muted mt-8">Daily Reset (00:00 ST) equals <strong>${st.localResetStr}</strong> in your local time</div>
+      </div>
+
+      <div class="grid-2 mt-12">
+        <div class="card-subtle">
+          <div class="tele-label">Daily Reset Countdown</div>
+          <div class="tele-val text-accent" id="modalResetClock">${st.resetStr}</div>
+        </div>
+        <div class="card-subtle">
+          <div class="tele-label">Active VS Duel Day</div>
+          <div class="tele-val">${vsToday.theme} (${vsToday.vp})</div>
+        </div>
+      </div>
+
+      <div class="card-subtle mt-8">
+        <div class="tele-label">Current 4-Hour Arms Race Window</div>
+        <div class="tele-val" id="modalArmsClock">${st.armsRaceBlock} • next in ${st.armsRaceRem}</div>
+        <div class="text-xs text-muted mt-8">Arms Race blocks rotate every 4 hours at 00:00, 04:00, 08:00, 12:00, 16:00, and 20:00 Server Time.</div>
+      </div>
+    `);
+  });
+
   // ---------- Drawer ----------
   function openDrawer() {
     drawerEl.hidden = false;
@@ -63,9 +132,7 @@
   document.getElementById('menuToggle').addEventListener('click', openDrawer);
   document.getElementById('bottomMoreBtn').addEventListener('click', openDrawer);
   document.getElementById('closeDrawerBtn').addEventListener('click', closeDrawer);
-  drawerEl.addEventListener('click', (e) => {
-    if (e.target === drawerEl) closeDrawer();
-  });
+  drawerEl.addEventListener('click', (e) => { if (e.target === drawerEl) closeDrawer(); });
 
   document.addEventListener('keydown', (e) => {
     if (e.key === 'Escape') {
@@ -74,24 +141,7 @@
     }
   });
 
-  // ---------- Theme Toggle ----------
-  function applyTheme(theme) {
-    document.documentElement.setAttribute('data-theme', theme);
-    themeBtn.querySelector('.theme-icon').textContent = theme === 'dark' ? '☀️' : '🌙';
-    try { localStorage.setItem('lw_theme', theme); } catch (e) {}
-  }
-
-  const savedTheme = (() => {
-    try { return localStorage.getItem('lw_theme') || 'dark'; } catch (e) { return 'dark'; }
-  })();
-  applyTheme(savedTheme);
-
-  themeBtn.addEventListener('click', () => {
-    const curr = document.documentElement.getAttribute('data-theme') || 'dark';
-    applyTheme(curr === 'dark' ? 'light' : 'dark');
-  });
-
-  // ---------- Navigation / Router ----------
+  // ---------- Router ----------
   function updateActiveNav(route) {
     document.querySelectorAll('[data-route]').forEach((el) => {
       if (el.classList.contains('dnav-btn') || el.classList.contains('qpill') || el.classList.contains('bnav-btn')) {
@@ -99,7 +149,7 @@
       }
     });
     const moreBtn = document.getElementById('bottomMoreBtn');
-    moreBtn.classList.toggle('active', GUIDE_ROUTES.has(route));
+    moreBtn.classList.toggle('active', INTEL_ROUTES.has(route));
 
     const activePill = document.querySelector(`.qpill[data-route="${route}"]`);
     if (activePill && activePill.scrollIntoView) {
@@ -120,10 +170,10 @@
     const renderFn = ROUTES[clean]();
     renderFn(mainEl);
     updateActiveNav(clean);
+    tickServerClock();
     window.scrollTo({ top: 0, behavior: 'instant' });
   };
 
-  // Global click delegation for [data-route]
   document.addEventListener('click', (e) => {
     const target = e.target.closest('[data-route]');
     if (!target) return;
@@ -136,12 +186,10 @@
     window.LW.navigate(route, false);
   });
 
-  // Register Service Worker for offline phone support
   if ('serviceWorker' in navigator && location.protocol.startsWith('http')) {
     navigator.serviceWorker.register('./sw.js').catch(() => {});
   }
 
-  // Initial render
   const initialRoute = (window.location.hash || '#home').replace('#', '');
   window.LW.navigate(initialRoute, false);
 })();

@@ -3,6 +3,7 @@ window.LW.views = window.LW.views || {};
 
 window.LW.views.battle = function (container) {
   const heroes = window.LW.data.HEROES;
+  const ico = window.LW.icons;
 
   const PRESETS = {
     metaTank: { name: 'Meta Tank', ids: ['murphy', 'williams', 'kimberly', 'stetmann', 'marshall'] },
@@ -27,7 +28,6 @@ window.LW.views.battle = function (container) {
   let teamA = makeTeam('Meta Tank', PRESETS.metaTank.ids);
   let teamB = makeTeam('Meta Aircraft', PRESETS.metaAir.ids);
 
-  // Import from Formations or Team Advisor if passed
   if (window.LW.tempBattleConfigA) {
     teamA = { techBonus: 10, ...window.LW.tempBattleConfigA };
     window.LW.tempBattleConfigA = null;
@@ -57,18 +57,18 @@ window.LW.views.battle = function (container) {
     editorEl.innerHTML = `
       <div class="row-between" style="margin-bottom:10px;">
         <div>
-          <strong style="color:${editSide === 'A' ? '#38bdf8' : '#fb7185'};">Editing Team ${editSide}: ${team.name}</strong>
-          <div class="text-xs text-muted">${est.aura.label} • Est. ${est.totalMillions}M Power</div>
+          <strong style="font-family:var(--font-display);text-transform:uppercase;color:${editSide === 'A' ? '#38bdf8' : '#fb7185'};">Team ${editSide}: ${team.name}</strong>
+          <div class="text-xs text-muted mono">${est.aura.label} • ${est.totalMillions}M EST.</div>
         </div>
       </div>
 
       <div class="filter-bar" style="margin-bottom:10px;">
-        <button class="chip" data-load-preset="mySaved">📥 My Saved Team</button>
-        <button class="chip" data-load-preset="metaTank">🛡️ Meta Tank</button>
-        <button class="chip" data-load-preset="metaAir">✈️ Meta Air</button>
-        <button class="chip" data-load-preset="metaMissile">🚀 Meta Missile</button>
-        <button class="chip" data-load-preset="hybridTank">⚡ 4T+Lucius</button>
-        <button class="chip" data-load-preset="f2pTank">🆓 F2P Tank</button>
+        <button class="chip" data-load-preset="mySaved">My Saved Team</button>
+        <button class="chip" data-load-preset="metaTank">Meta Tank</button>
+        <button class="chip" data-load-preset="metaAir">Meta Air</button>
+        <button class="chip" data-load-preset="metaMissile">Meta Missile</button>
+        <button class="chip" data-load-preset="hybridTank">4T + Lucius</button>
+        <button class="chip" data-load-preset="f2pTank">F2P Tank</button>
       </div>
 
       <div class="grid-2" style="gap:8px;">
@@ -101,7 +101,7 @@ window.LW.views.battle = function (container) {
       <div class="row-wrap mt-8">
         <label class="text-xs" style="display:flex;align-items:center;gap:6px;cursor:pointer;">
           <input type="checkbox" id="edGorilla" ${team.hasGorilla ? 'checked' : ''} />
-          <span>🦍 Overlord Gorilla Deployed (+8% stats)</span>
+          <span>Overlord Gorilla Deployed (+8% Combat Stats)</span>
         </label>
       </div>
 
@@ -112,31 +112,27 @@ window.LW.views.battle = function (container) {
               <select class="select b-hero" data-idx="${idx}" style="padding:6px;font-size:0.82rem;">
                 ${heroOptions(s.heroId)}
               </select>
-              <select class="select b-stars" data-idx="${idx}" style="padding:6px;font-size:0.8rem;">
+              <select class="select b-stars mono" data-idx="${idx}" style="padding:6px;font-size:0.8rem;">
                 ${[1, 2, 3, 4, 5].map((st) => `<option value="${st}" ${s.stars === st ? 'selected' : ''}>${st}★</option>`).join('')}
               </select>
-              <input type="number" class="input b-lv" data-idx="${idx}" min="1" max="175" value="${s.level}" title="${slotNames[idx]} Level" style="padding:6px;font-size:0.8rem;" />
-              <input type="number" class="input b-ew" data-idx="${idx}" min="0" max="30" value="${s.ew}" title="EW Lv" style="padding:6px;font-size:0.8rem;" />
+              <input type="number" class="input b-lv mono" data-idx="${idx}" min="1" max="175" value="${s.level}" style="padding:6px;font-size:0.8rem;" />
+              <input type="number" class="input b-ew mono" data-idx="${idx}" min="0" max="30" value="${s.ew}" style="padding:6px;font-size:0.8rem;" />
             </div>
-            <div class="text-xs text-dim" style="margin-top:3px;">${slotNames[idx]} • Stars • Hero Lv • EW Lv</div>
+            <div class="text-xs text-dim mono" style="margin-top:3px;">${slotNames[idx].toUpperCase()} • STARS • LV • EW</div>
           </div>
         `).join('')}
       </div>
     `;
 
-    // Preset loaders
     editorEl.querySelectorAll('[data-load-preset]').forEach((btn) => {
       btn.addEventListener('click', () => {
         const key = btn.dataset.loadPreset;
         if (key === 'mySaved') {
           try {
             const raw = localStorage.getItem('lw_saved_team_v1');
-            if (!raw) {
-              window.LW.toast('Save your squad in Team Advisor first!');
-              return;
-            }
+            if (!raw) { window.LW.toast('Save your squad in Team Advisor first'); return; }
             const saved = JSON.parse(raw);
-            Object.assign(team, { name: 'My Squad', techBonus: 15, ...saved });
+            Object.assign(team, { name: 'My S1821 Squad', techBonus: 15, ...saved });
           } catch (e) {}
         } else if (PRESETS[key]) {
           team.name = PRESETS[key].name;
@@ -170,10 +166,10 @@ window.LW.views.battle = function (container) {
     const maxDmg = Math.max(1, ...res.sideA.units.map((u) => u.dmgDealt), ...res.sideB.units.map((u) => u.dmgDealt));
 
     const winnerText = res.winner === 'A'
-      ? `🏆 Team A (${res.sideA.name}) WINS!`
+      ? `VICTORY — TEAM A (${res.sideA.name.toUpperCase()})`
       : res.winner === 'B'
-        ? `🏆 Team B (${res.sideB.name}) WINS!`
-        : '🤝 DRAW!';
+        ? `VICTORY — TEAM B (${res.sideB.name.toUpperCase()})`
+        : 'BATTLE DRAW';
 
     const renderUnitList = (team, barCls) => team.units.map((u) => {
       const hpPct = Math.round((Math.max(0, u.hp) / u.maxHp) * 100);
@@ -181,59 +177,58 @@ window.LW.views.battle = function (container) {
       return `
         <div class="arena-unit ${u.hp <= 0 ? 'ko' : ''}">
           <div class="row-between">
-            <strong class="text-sm">${u.hero.name} <span class="text-xs text-muted">(${u.row[0]} • ${u.stars}★)</span></strong>
-            <span class="text-xs ${u.hp <= 0 ? 'text-danger' : 'text-success'}">${u.hp <= 0 ? 'K.O.' : hpPct + '% HP'}</span>
+            <strong class="text-sm" style="font-family:var(--font-display);text-transform:uppercase;">${u.hero.name} <span class="text-xs text-muted mono">${u.row[0]} • ${u.stars}★</span></strong>
+            <span class="text-xs mono ${u.hp <= 0 ? 'text-danger' : 'text-success'}">${u.hp <= 0 ? 'K.O.' : hpPct + '% HP'}</span>
           </div>
-          <div class="bar-track mt-8" style="height:6px;">
+          <div class="bar-track mt-8" style="height:5px;">
             <div class="bar-fill ${u.hp > 0 ? 'bar-green' : 'bar-rose'}" style="width:${hpPct}%;"></div>
           </div>
           <div class="row-between" style="margin-top:5px;">
-            <span class="text-xs text-muted">DMG: ${u.dmgDealt.toLocaleString()}</span>
-            <span class="text-xs text-muted">Tanked: ${u.dmgTaken.toLocaleString()}</span>
+            <span class="text-xs text-muted mono">DMG ${u.dmgDealt.toLocaleString()}</span>
+            <span class="text-xs text-muted mono">TANKED ${u.dmgTaken.toLocaleString()}</span>
           </div>
-          <div class="bar-track" style="height:5px;margin-top:3px;">
+          <div class="bar-track" style="height:4px;margin-top:3px;">
             <div class="bar-fill ${barCls}" style="width:${dmgPct}%;"></div>
           </div>
         </div>
       `;
     }).join('');
 
+    // Clean any emojis out of simulator log text
+    const cleanLog = (txt) => txt.replace(/[\u{1F300}-\u{1FAFF}\u{2600}-\u{27BF}]/gu, '').trim();
+
     out.innerHTML = `
       <div class="arena-box">
         <div style="text-align:center;margin-bottom:12px;">
-          <span class="badge badge-ur">${res.roundsPlayed} Rounds Simulated</span>
-          <h2 style="margin:6px 0 4px;font-size:1.25rem;color:${res.winner === 'A' ? '#38bdf8' : res.winner === 'B' ? '#fb7185' : 'var(--accent)'};">${winnerText}</h2>
+          <span class="badge badge-ur mono">${res.roundsPlayed} ROUNDS SIMULATED</span>
+          <h2 style="margin:6px 0 4px;font-family:var(--font-display);font-size:1.3rem;color:${res.winner === 'A' ? '#38bdf8' : res.winner === 'B' ? '#fb7185' : 'var(--gold)'};">${winnerText}</h2>
           <div class="text-xs text-muted">${res.counterNote}</div>
-          ${res.mvp ? `<div class="mt-8"><span class="badge badge-ur">⭐ MVP: ${res.mvp.hero.name} (Team ${res.mvp.side}) — ${res.mvp.dmgDealt.toLocaleString()} DMG</span></div>` : ''}
+          ${res.mvp ? `<div class="mt-8"><span class="badge badge-ur mono">MVP: ${res.mvp.hero.name.toUpperCase()} (TEAM ${res.mvp.side}) — ${res.mvp.dmgDealt.toLocaleString()} DMG</span></div>` : ''}
         </div>
 
         <div class="arena-teams">
           <div>
             <div class="row-between" style="margin-bottom:6px;">
-              <strong style="color:#38bdf8;">Team A: ${res.sideA.name}</strong>
-              <span class="badge badge-muted">${res.sideA.hpPct}% HP Left</span>
+              <strong style="font-family:var(--font-display);text-transform:uppercase;color:#38bdf8;">Team A: ${res.sideA.name}</strong>
+              <span class="badge badge-muted mono">${res.sideA.hpPct}% HP</span>
             </div>
-            <div class="stack" style="gap:6px;">
-              ${renderUnitList(res.sideA, 'bar-cyan')}
-            </div>
+            <div class="stack" style="gap:6px;">${renderUnitList(res.sideA, 'bar-cyan')}</div>
           </div>
 
           <div>
             <div class="row-between" style="margin-bottom:6px;">
-              <strong style="color:#fb7185;">Team B: ${res.sideB.name}</strong>
-              <span class="badge badge-muted">${res.sideB.hpPct}% HP Left</span>
+              <strong style="font-family:var(--font-display);text-transform:uppercase;color:#fb7185;">Team B: ${res.sideB.name}</strong>
+              <span class="badge badge-muted mono">${res.sideB.hpPct}% HP</span>
             </div>
-            <div class="stack" style="gap:6px;">
-              ${renderUnitList(res.sideB, 'bar-rose')}
-            </div>
+            <div class="stack" style="gap:6px;">${renderUnitList(res.sideB, 'bar-rose')}</div>
           </div>
         </div>
 
         <details class="accordion mt-12">
-          <summary>📜 Combat Log (${res.logs.length} key events)</summary>
+          <summary>Combat Log (${res.logs.length} Events)</summary>
           <div class="accordion-body">
             <div class="combat-log">
-              ${res.logs.map((l) => `<div class="log-entry ${l.side}">${l.round ? `<strong>R${l.round}:</strong> ` : ''}${l.text}</div>`).join('')}
+              ${res.logs.map((l) => `<div class="log-entry ${l.side}">${l.round ? `<strong class="mono">R${String(l.round).padStart(2, '0')}</strong> ` : ''}${cleanLog(l.text)}</div>`).join('')}
             </div>
           </div>
         </details>
@@ -243,20 +238,21 @@ window.LW.views.battle = function (container) {
 
   container.innerHTML = `
     <div class="page-head">
+      <span class="eyebrow">TACTICAL COMBAT ENGINE</span>
       <h1>Custom 5v5 Battle Simulator</h1>
-      <p>Pit any two squads head-to-head with real Last War counters (±20%), squad auras, shields, stuns, counter-attacks, EW buffs & Tactical Drone strikes.</p>
+      <p>Test any two squads head-to-head with troop counters (±20%), squad aura, shields, stuns, counter-attacks, EW buffs &amp; Drone strikes.</p>
     </div>
 
     <div class="card">
       <div class="seg-tabs" id="sideSwitcher" style="margin-bottom:12px;">
-        <button class="seg-tab active" data-side="A">🔵 Configure Team A</button>
-        <button class="seg-tab" data-side="B">🔴 Configure Team B</button>
+        <button class="seg-tab active" data-side="A">Configure Team A</button>
+        <button class="seg-tab" data-side="B">Configure Team B</button>
       </div>
 
       <div id="battleEditor"></div>
 
       <div class="row-wrap mt-12">
-        <button class="btn btn-primary btn-block" id="runBattleBtn">⚔️ Simulate Battle Now</button>
+        <button class="btn btn-primary btn-block" id="runBattleBtn">${ico.battle} Run 5v5 Simulation</button>
       </div>
     </div>
 

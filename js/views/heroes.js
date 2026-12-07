@@ -2,16 +2,8 @@ window.LW = window.LW || {};
 window.LW.views = window.LW.views || {};
 
 window.LW.views.heroes = function (container) {
-  const state = {
-    query: '',
-    rarity: 'All',
-    type: 'All',
-    role: 'All'
-  };
-
-  function typeIcon(type) {
-    return type === 'Tank' ? '🛡️' : type === 'Aircraft' ? '✈️' : '🚀';
-  }
+  const state = { query: '', rarity: 'All', type: 'All', role: 'All' };
+  const typeIcon = window.LW.typeIcon;
 
   function tierClass(tier) {
     return tier === 'S+' ? 'tier-Splus' : `tier-${tier}`;
@@ -20,21 +12,21 @@ window.LW.views.heroes = function (container) {
   function openHeroModal(hero) {
     const ewHtml = hero.ew
       ? `
-        <div class="card-subtle mt-12" style="border-color:rgba(245,158,11,0.35);">
+        <div class="card-subtle mt-12" style="border-color:rgba(240,180,41,0.4);">
           <div class="row-between">
-            <strong>🔱 Exclusive Weapon: ${hero.ew.name}</strong>
-            <span class="badge badge-ur">Unlocks at 5★</span>
+            <strong style="font-family:var(--font-display);text-transform:uppercase;">Exclusive Weapon: ${hero.ew.name}</strong>
+            <span class="badge badge-ur">Unlocks at 5-Star</span>
           </div>
-          <div class="stack mt-8" style="gap:6px;font-size:0.83rem;">
-            <div><strong class="text-accent">Lv 1:</strong> ${hero.ew.lv1}</div>
-            <div><strong class="text-accent">Lv 10:</strong> ${hero.ew.lv10}</div>
-            <div><strong class="text-success">Lv 20:</strong> ${hero.ew.lv20}</div>
-            <div><strong class="text-accent">Lv 30:</strong> ${hero.ew.lv30}</div>
+          <div class="stack mt-8" style="gap:6px;font-size:0.82rem;">
+            <div><strong class="text-accent mono">LV 01</strong> — ${hero.ew.lv1}</div>
+            <div><strong class="text-accent mono">LV 10</strong> — ${hero.ew.lv10}</div>
+            <div><strong class="text-success mono">LV 20</strong> — ${hero.ew.lv20}</div>
+            <div><strong class="text-accent mono">LV 30</strong> — ${hero.ew.lv30}</div>
           </div>
         </div>`
       : hero.urPromotion
-        ? `<div class="card-subtle mt-12" style="border-color:rgba(168,85,247,0.4);">
-            <strong>⬆️ Seasonal UR Promotion</strong>
+        ? `<div class="card-subtle mt-12" style="border-color:rgba(176,107,249,0.4);">
+            <strong style="font-family:var(--font-display);text-transform:uppercase;color:var(--ssr);">Seasonal UR Promotion Path</strong>
             <p class="text-sm text-muted mt-8 mb-0">${hero.urPromotion}</p>
           </div>`
         : '';
@@ -42,32 +34,49 @@ window.LW.views.heroes = function (container) {
     const html = `
       <div class="sheet-handle"></div>
       <div class="row-between">
-        <div class="row-wrap">
-          <div class="hero-avatar type-${hero.type}">
-            <span>${typeIcon(hero.type)}</span>
+        <div class="row-wrap" style="gap:11px;">
+          <div class="hero-emblem type-${hero.type}">
+            ${typeIcon(hero.type)}
+            <span class="emblem-row">${hero.row}</span>
           </div>
           <div>
             <div class="row-wrap" style="gap:6px;">
-              <strong style="font-size:1.15rem;">${hero.name}</strong>
+              <strong style="font-family:var(--font-display);font-size:1.2rem;text-transform:uppercase;">${hero.name}</strong>
               <span class="badge badge-${hero.rarity.toLowerCase()}">${hero.rarity}</span>
               <span class="tier-pill ${tierClass(hero.tier)}">${hero.tier}</span>
             </div>
-            <div class="text-xs text-muted">"${hero.title}" • ${hero.type} • ${hero.role} (${hero.row} Row) • ${hero.dmgType} Dmg</div>
+            <div class="text-xs text-muted">"${hero.title}" • ${hero.type} • ${hero.role} (${hero.row} Row) • ${hero.dmgType} Damage</div>
           </div>
         </div>
         <button class="icon-btn" id="closeModalBtn" aria-label="Close">✕</button>
       </div>
 
-      <p class="text-sm mt-12" style="background:var(--bg-card);padding:10px 12px;border-radius:10px;border:1px solid var(--border);">
-        <strong>Meta Verdict:</strong> ${hero.verdict}
+      <!-- Base Combat Stat Bars -->
+      <div class="grid-3 mt-12" style="grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;">
+        <div class="card-subtle">
+          <div class="row-between text-xs"><span class="text-muted">ATK</span><strong class="mono">${hero.baseStats.atk}</strong></div>
+          <div class="bar-track mt-8" style="height:5px;"><div class="bar-fill bar-rose" style="width:${Math.min(100, hero.baseStats.atk - 12)}%;"></div></div>
+        </div>
+        <div class="card-subtle">
+          <div class="row-between text-xs"><span class="text-muted">DEF</span><strong class="mono">${hero.baseStats.def}</strong></div>
+          <div class="bar-track mt-8" style="height:5px;"><div class="bar-fill bar-cyan" style="width:${Math.min(100, hero.baseStats.def - 12)}%;"></div></div>
+        </div>
+        <div class="card-subtle">
+          <div class="row-between text-xs"><span class="text-muted">HP</span><strong class="mono">${hero.baseStats.hp}</strong></div>
+          <div class="bar-track mt-8" style="height:5px;"><div class="bar-fill bar-green" style="width:${Math.min(100, hero.baseStats.hp - 12)}%;"></div></div>
+        </div>
+      </div>
+
+      <p class="text-sm mt-12" style="background:var(--bg-inset);padding:10px 12px;border-radius:8px;border-left:3px solid var(--gold);">
+        <strong>Tactical Verdict:</strong> ${hero.verdict}
       </p>
 
-      <h4 class="section-title" style="margin-top:14px;">Combat Skills (All 4 Slots)</h4>
-      <div class="stack" style="gap:8px;">
+      <h4 class="section-title" style="margin-top:14px;"><span class="st-text">Combat Skills</span> <small>4 SLOTS</small></h4>
+      <div class="stack" style="gap:7px;">
         ${hero.skills.map((sk) => `
           <div class="card-subtle">
             <div class="row-between">
-              <strong style="font-size:0.88rem;">${sk.name}</strong>
+              <strong style="font-family:var(--font-display);font-size:0.9rem;text-transform:uppercase;">${sk.name}</strong>
               <span class="badge badge-muted">${sk.slot}</span>
             </div>
             <p class="text-xs text-muted mt-8 mb-0">${sk.desc}</p>
@@ -76,9 +85,9 @@ window.LW.views.heroes = function (container) {
       </div>
 
       <div class="card-subtle mt-12">
-        <strong style="font-size:0.86rem;">📈 Skill Upgrade Order</strong>
+        <div class="eyebrow">Skill Upgrade Order</div>
         <div class="text-xs text-muted mt-8">${hero.skillPriority}</div>
-        <strong style="font-size:0.86rem;display:block;margin-top:10px;">🔫 Gear Upgrade Priority</strong>
+        <div class="eyebrow mt-12">Gear Upgrade Priority</div>
         <div class="row-wrap mt-8">
           ${hero.gearPriority.map((g, i) => `<span class="badge badge-muted">${i + 1}. ${g}</span>`).join('')}
         </div>
@@ -105,18 +114,18 @@ window.LW.views.heroes = function (container) {
       return true;
     });
 
-    countEl.textContent = `${filtered.length} of ${window.LW.data.HEROES.length} heroes`;
+    countEl.textContent = `SHOWING ${filtered.length} / ${window.LW.data.HEROES.length} HEROES`;
 
     if (!filtered.length) {
-      listEl.innerHTML = `<div class="card text-muted" style="text-align:center;">No heroes match your filters. Try clearing search or filters.</div>`;
+      listEl.innerHTML = `<div class="card text-muted" style="text-align:center;">No heroes match your current filters.</div>`;
       return;
     }
 
     listEl.innerHTML = filtered.map((h) => `
       <button class="hero-card rarity-${h.rarity}" data-hero-id="${h.id}">
-        <div class="hero-avatar type-${h.type}">
-          <span>${typeIcon(h.type)}</span>
-          <span style="font-size:0.62rem;opacity:0.85;">${h.row}</span>
+        <div class="hero-emblem type-${h.type}">
+          ${typeIcon(h.type)}
+          <span class="emblem-row">${h.row}</span>
         </div>
         <div class="hero-card-body">
           <div class="hero-card-top">
@@ -126,8 +135,8 @@ window.LW.views.heroes = function (container) {
             <span class="tier-pill ${tierClass(h.tier)}">${h.tier}</span>
           </div>
           <div class="hero-sub">${h.role} • ${h.dmgType} • Tactics: <strong>${h.skills[1].name}</strong></div>
-          <div class="text-xs text-muted" style="margin-top:3px;">
-            ${h.ew ? '🔱 Has Exclusive Weapon' : h.urPromotion ? '⬆️ UR Promo Hero' : `Tap for all 4 skills & gear`}
+          <div class="text-xs text-dim" style="margin-top:3px;">
+            ${h.ew ? 'Exclusive Weapon Available (5★)' : h.urPromotion ? 'Seasonal UR Promotion Eligible' : 'Tap to view all 4 skills & gear'}
           </div>
         </div>
       </button>
@@ -143,14 +152,15 @@ window.LW.views.heroes = function (container) {
 
   container.innerHTML = `
     <div class="page-head">
-      <h1>All Heroes & Skills</h1>
-      <p>Complete roster of 15 UR, 12 SSR & 4 SR heroes. Tap any hero to inspect all 4 skills, Exclusive Weapons & gear priority.</p>
+      <span class="eyebrow">COMPLETE ROSTER DATABASE</span>
+      <h1>All Heroes &amp; Skills</h1>
+      <p>15 UR, 12 SSR &amp; 4 SR heroes. Tap any unit to inspect all 4 skills, stats, Exclusive Weapon spikes &amp; gear order.</p>
     </div>
 
     <div class="stack">
       <div class="search-box">
-        <span class="search-ico">🔍</span>
-        <input type="search" id="heroSearch" placeholder="Search hero or skill name (e.g. Kimberly, Stun, Shield)..." />
+        <span class="search-ico">${window.LW.icons.search}</span>
+        <input type="search" id="heroSearch" placeholder="Search hero, skill, stun, shield..." />
       </div>
 
       <div class="filter-bar" id="rarityFilter">
@@ -158,7 +168,7 @@ window.LW.views.heroes = function (container) {
       </div>
 
       <div class="filter-bar" id="typeFilter">
-        ${['All', 'Tank', 'Aircraft', 'Missile'].map((t) => `<button class="chip ${t === 'All' ? 'active' : ''}" data-val="${t}">${t === 'All' ? 'All Types' : typeIcon(t) + ' ' + t}</button>`).join('')}
+        ${['All', 'Tank', 'Aircraft', 'Missile'].map((t) => `<button class="chip ${t === 'All' ? 'active' : ''}" data-val="${t}">${t === 'All' ? 'All Types' : t}</button>`).join('')}
       </div>
 
       <div class="filter-bar" id="roleFilter">
@@ -166,8 +176,8 @@ window.LW.views.heroes = function (container) {
       </div>
 
       <div class="row-between">
-        <span class="text-xs text-muted" id="heroesCount"></span>
-        <span class="text-xs text-accent">Tip: Push Tactics & Passive first!</span>
+        <span class="text-xs text-muted mono" id="heroesCount"></span>
+        <span class="text-xs text-accent">Rule: Max Tactics &amp; Passive first</span>
       </div>
 
       <div class="heroes-grid" id="heroesList"></div>

@@ -2,114 +2,136 @@ window.LW = window.LW || {};
 window.LW.views = window.LW.views || {};
 
 window.LW.views.home = function (container) {
-  const todayIdx = new Date().getDay();
-  const vsToday = window.LW.data.VS_SCHEDULE.find((d) => d.dayIndex === todayIdx) || window.LW.data.VS_SCHEDULE[0];
+  const ico = window.LW.icons;
+  const st = window.LW.getServerTime();
+  const vsToday = window.LW.data.VS_SCHEDULE.find((d) => d.dayIndex === st.dayIndex) || window.LW.data.VS_SCHEDULE[0];
 
   container.innerHTML = `
-    <section class="hero-banner">
-      <div class="row-wrap" style="margin-bottom:8px;">
-        <span class="badge badge-ur">📱 Mobile-First Guide</span>
-        <span class="badge badge-muted">31 Heroes • S0–S5</span>
+    <section class="cmd-hero">
+      <div class="row-wrap" style="margin-bottom:6px;">
+        <span class="badge badge-ur">WARZONE #1821</span>
+        <span class="badge badge-muted">31 HEROES • SEASONS 0–5</span>
       </div>
-      <h1>Last War: Survival Command HQ</h1>
-      <p>Everything you need on your phone — heroes, formations, personalized team upgrades, 5v5 custom battles, Desert Storm map, powerups & seasonal infographics.</p>
+      <h1>Server #1821 Tactical Command</h1>
+      <p>Built for Warzone #1821 commanders — hero builds, squad counters, personalized upgrade diagnostics, 5v5 battle testing, Desert Storm war map, and downloadable alliance infographics.</p>
       <div class="row-wrap">
-        <button class="btn btn-primary btn-sm" data-route="advisor">🧠 Analyze My Team</button>
-        <button class="btn btn-secondary btn-sm" data-route="battle">⚔️ 5v5 Battle Sim</button>
+        <button class="btn btn-primary btn-sm" data-route="advisor">${ico.advisor} Analyze My Squad</button>
+        <button class="btn btn-secondary btn-sm" data-route="battle">${ico.battle} 5v5 Battle Sim</button>
+        <button class="btn btn-secondary btn-sm" data-route="infographics">${ico.download} Download Infographics</button>
+      </div>
+
+      <!-- Live Server #1821 Telemetry -->
+      <div class="telemetry-grid">
+        <div class="tele-box">
+          <div class="tele-label">Server Time (UTC-2)</div>
+          <div class="tele-val text-accent" id="liveServerTimeVal">${st.dayShort} ${st.timeStr}</div>
+        </div>
+        <div class="tele-box">
+          <div class="tele-label">Reset Countdown</div>
+          <div class="tele-val" id="liveResetVal">${st.resetStr}</div>
+        </div>
+        <div class="tele-box">
+          <div class="tele-label">Arms Race Block</div>
+          <div class="tele-val" id="liveArmsVal">${st.armsRaceBlock}</div>
+        </div>
       </div>
     </section>
 
-    <!-- Today's VS Duel Alert -->
-    <div class="card mt-12" style="border-left:4px solid var(--accent);">
+    <!-- Active VS Duel Banner (Server Time synced) -->
+    <div class="card mt-12" style="border-left:3px solid var(--gold);">
       <div class="row-between">
         <div>
-          <div class="text-xs text-accent" style="font-weight:800;text-transform:uppercase;letter-spacing:0.05em;">Today's VS Duel (${vsToday.day})</div>
-          <strong style="font-size:1.02rem;">${vsToday.theme} <span class="badge badge-ur" style="margin-left:4px;">${vsToday.vp}</span></strong>
+          <span class="eyebrow">ACTIVE VS DUEL • ${vsToday.day.toUpperCase()} (SERVER #1821)</span>
+          <div style="margin-top:2px;font-family:var(--font-display);font-size:1.05rem;font-weight:700;text-transform:uppercase;">
+            ${vsToday.theme} <span class="badge badge-ur" style="margin-left:6px;">${vsToday.vp}</span>
+          </div>
         </div>
-        <button class="btn btn-secondary btn-sm" data-route="levelup">Full Schedule</button>
+        <button class="btn btn-secondary btn-sm" data-route="levelup">VS Calendar</button>
       </div>
-      <p class="text-sm text-muted mt-8 mb-0">
+      <p class="text-xs text-muted mt-8 mb-0">
         <strong>Spend today:</strong> ${vsToday.spend.slice(0, 3).join(' • ')}.
       </p>
     </div>
 
-    <!-- All 9 Core Modules -->
-    <h2 class="section-title">Command Modules <small>Tap any tool</small></h2>
+    <!-- Command Modules Grid -->
+    <h2 class="section-title"><span class="st-text">Tactical Modules</span> <small>WARZONE #1821</small></h2>
     <div class="grid-2 grid-hub">
       <button class="hub-tile" data-route="heroes">
-        <span class="hub-tile-ico">🦸</span>
-        <strong>Heroes & Skills</strong>
-        <small>All 31 UR/SSR/SR heroes, exact skills, EW & gear</small>
+        <span class="hub-ico-box">${ico.heroes}</span>
+        <strong>Hero Roster</strong>
+        <small>All 31 UR/SSR/SR heroes, exact skills, EW &amp; gear</small>
       </button>
       <button class="hub-tile" data-route="formations">
-        <span class="hub-tile-ico">🛡️</span>
+        <span class="hub-ico-box">${ico.formations}</span>
         <strong>Best Formations</strong>
-        <small>Meta Tank, Air, Missile, Hybrids & F2P squads</small>
+        <small>Meta Tank, Air, Missile, Hybrids &amp; F2P decks</small>
       </button>
       <button class="hub-tile" data-route="advisor">
-        <span class="hub-tile-ico">🧠</span>
-        <strong>My Team Advisor</strong>
-        <small>Enter your squad & get your exact upgrade plan</small>
+        <span class="hub-ico-box">${ico.advisor}</span>
+        <strong>Team Advisor</strong>
+        <small>Input your squad for your exact next upgrades</small>
       </button>
       <button class="hub-tile" data-route="battle">
-        <span class="hub-tile-ico">⚔️</span>
-        <strong>Custom Battle Sim</strong>
-        <small>Pit any 5v5 squads with counters, skills & drone</small>
+        <span class="hub-ico-box">${ico.battle}</span>
+        <strong>Battle Simulator</strong>
+        <small>Custom 5v5 fights with counters, skills &amp; drone</small>
       </button>
       <button class="hub-tile" data-route="powerups">
-        <span class="hub-tile-ico">⚡</span>
+        <span class="hub-ico-box">${ico.powerups}</span>
         <strong>Powerups Engine</strong>
-        <small>How Drone, Gear, EW, Tech & Gorilla scale power</small>
+        <small>Drone, Mythic Gear, EW, Tech &amp; Gorilla scaling</small>
       </button>
       <button class="hub-tile" data-route="infographics">
-        <span class="hub-tile-ico">📊</span>
-        <strong>Infographics</strong>
-        <small>Basic & advanced SVG charts & formulas</small>
+        <span class="hub-ico-box">${ico.infographics}</span>
+        <strong>Infographics &amp; DL</strong>
+        <small>View &amp; download HD PNG guides for alliance chat</small>
       </button>
       <button class="hub-tile" data-route="desert-storm">
-        <span class="hub-tile-ico">🏜️</span>
+        <span class="hub-ico-box">${ico.desert}</span>
         <strong>Desert Storm</strong>
-        <small>Interactive 11-building map & Silo steal guide</small>
+        <small>Interactive 11-building map &amp; Silo steal guide</small>
       </button>
       <button class="hub-tile" data-route="seasons">
-        <span class="hub-tile-ico">🌍</span>
+        <span class="hub-ico-box">${ico.seasons}</span>
         <strong>Seasons 1–5</strong>
-        <small>Resource loops, UR promos & faction wars</small>
+        <small>Seasonal resource loops &amp; UR hero promos</small>
       </button>
       <button class="hub-tile" data-route="levelup" style="grid-column: 1 / -1;">
         <div class="row-between">
-          <div>
-            <span class="hub-tile-ico" style="margin-right:8px;">🚀</span>
-            <strong>Fast Level-Up & Upgrade Priority</strong>
-            <div class="text-xs text-muted mt-8">HQ Rush Path (15→35), VS Duel Save/Spend Calendar, Arms Race Double-Dip & Top 8 Mistakes</div>
+          <div class="row-wrap" style="gap:12px;">
+            <span class="hub-ico-box">${ico.levelup}</span>
+            <div>
+              <strong>Fast Level-Up &amp; Upgrade Priority</strong>
+              <div class="text-xs text-muted">HQ 15→35 Rush Path, VS Duel 7-Day Planner, Arms Race Double-Dip &amp; Store Priority</div>
+            </div>
           </div>
-          <span class="text-accent" style="font-weight:800;">→</span>
+          <span class="text-accent mono" style="font-weight:700;">OPEN →</span>
         </div>
       </button>
     </div>
 
-    <!-- Quick Counter Triangle Reference -->
-    <h2 class="section-title">Quick Combat Counter Rule <small>±20% Damage</small></h2>
+    <!-- Compact Counter Triangle -->
+    <h2 class="section-title"><span class="st-text">Combat Counter Matrix</span> <small>±20% DAMAGE</small></h2>
     <div class="card">
       <div class="grid-3" style="grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;text-align:center;">
-        <div class="card-subtle">
-          <div style="font-size:1.35rem;">🛡️</div>
-          <strong style="color:var(--tank);font-size:0.86rem;">Tank</strong>
+        <div class="card-subtle" style="border-top:2px solid var(--tank);">
+          <div style="color:var(--tank);display:flex;justify-content:center;margin-bottom:4px;">${ico.tank}</div>
+          <strong style="font-family:var(--font-display);color:var(--tank);font-size:0.86rem;text-transform:uppercase;">Tank</strong>
           <div class="text-xs text-muted">Beats Missile</div>
         </div>
-        <div class="card-subtle">
-          <div style="font-size:1.35rem;">✈️</div>
-          <strong style="color:var(--air);font-size:0.86rem;">Aircraft</strong>
+        <div class="card-subtle" style="border-top:2px solid var(--air);">
+          <div style="color:var(--air);display:flex;justify-content:center;margin-bottom:4px;">${ico.aircraft}</div>
+          <strong style="font-family:var(--font-display);color:var(--air);font-size:0.86rem;text-transform:uppercase;">Aircraft</strong>
           <div class="text-xs text-muted">Beats Tank</div>
         </div>
-        <div class="card-subtle">
-          <div style="font-size:1.35rem;">🚀</div>
-          <strong style="color:var(--missile);font-size:0.86rem;">Missile</strong>
+        <div class="card-subtle" style="border-top:2px solid var(--missile);">
+          <div style="color:var(--missile);display:flex;justify-content:center;margin-bottom:4px;">${ico.missile}</div>
+          <strong style="font-family:var(--font-display);color:var(--missile);font-size:0.86rem;text-transform:uppercase;">Missile</strong>
           <div class="text-xs text-muted">Beats Aircraft</div>
         </div>
       </div>
       <div class="text-xs text-muted mt-12" style="text-align:center;">
-        Always run <strong>5 heroes of the same type</strong> for the maximum <strong>+20% HP, Attack & Defense</strong> squad aura.
+        Deploy <strong>5 heroes of the same troop type</strong> to activate the maximum <strong>+20% HP, Attack &amp; Defense</strong> aura.
       </div>
     </div>
   `;

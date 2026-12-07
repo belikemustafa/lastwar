@@ -1,9 +1,11 @@
-const CACHE_NAME = 'lastwar-hq-v1';
+const CACHE_NAME = 'lastwar-hq-s1821-v2';
 const ASSETS = [
   './',
   './index.html',
   './manifest.json',
   './css/styles.css',
+  './js/icons.js',
+  './js/exporter.js',
   './js/data/heroes.js',
   './js/data/formations.js',
   './js/data/powerups.js',
