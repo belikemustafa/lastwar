@@ -1,4 +1,4 @@
-const CACHE_NAME = 'lastwar-hq-s1821-v4';
+const CACHE_NAME = 'lastwar-hq-s1821-v5';
 const ASSETS = [
   './',
   './index.html',

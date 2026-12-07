@@ -1,35 +1,35 @@
 {
-  "source": "Official Last War: Survival Website (lastwar.com)",
+  "source": "Official Last War: Survival (lastwar.com & lastwarsurvival.com/now)",
   "officialUrl": "https://www.lastwar.com",
   "storeUrl": "https://store.lastwar.com",
   "warzone": "1821",
-  "lastSyncedUtc": "2026-12-07T03:55:00Z",
+  "lastSyncedUtc": "2026-12-07T04:40:00Z",
   "status": "LIVE SYNC READY",
   "syncInterval": "Every 6 hours via GitHub Actions",
   "highlights": [
     {
-      "date": "Live Meta",
-      "tag": "HEROES & EW",
-      "title": "Exclusive Weapons Lv 20 Type-Wide Buff (+7.5% All Stats)",
-      "summary": "Lucius, Kimberly, DVA, Murphy, Tesla, and Adam EW Lv 20 remain top priority milestones for Server #1821 squads."
+      "date": "NEW S7",
+      "tag": "SEASON 7",
+      "title": "Season 7: Return to the Golden Realm — 30 Temples & Tank Awakenings",
+      "summary": "Alliances hold up to 3 Temples starting Day 15, compete for Gold Dust, pick Combat Plans, and awaken Murphy, Carlie & McGregor."
     },
     {
-      "date": "Season Meta",
-      "tag": "OVERLORD",
-      "title": "Overlord Gorilla Training & Skill Priority Active",
-      "summary": "Train Joint Attack, Defense Support & Survival evenly to Lv 100 for Rookie Partner I; prioritize Brutal Roar then Overlord's Armor."
+      "date": "LIVE S6",
+      "tag": "SEASON 6",
+      "title": "Season 6: Shadow Rainforest — 4v4 Warzones & Carry Awakening",
+      "summary": "Deepwood vs Wetland faction wars, Spores -> Fungus Institute resistance, permanent city destruction, and Kimberly / DVA / Tesla Hero Awakening."
     },
     {
-      "date": "Season 4+",
-      "tag": "TACTICS CARDS",
-      "title": "Tactics Cards & Decoration Lv 3 Meta",
-      "summary": "Use full PvP sets (Quick March or Bloody Recovery) during wars and push Damage Reduction UR Decorations to Lv 3 first."
+      "date": "DAILY NOW",
+      "tag": "ARMS RACE",
+      "title": "6-Block Arms Race Rotation Active (4h Each)",
+      "summary": "Hero Advancement -> Base Building -> Unit Progression -> Tech Research -> Drone Boost -> Hero Advancement. Always double-dip with VS!"
     },
     {
-      "date": "Season 5",
-      "tag": "UR PROMOTION",
-      "title": "Wild West Season & SSR-to-UR Promotion Track",
-      "summary": "Spotlight UR promotion tracks Mason (S1), Violet (S2), Scarlett (S3), Sarah (S4), and Venom (S5)."
+      "date": "META",
+      "tag": "GORILLA & DECO",
+      "title": "Overlord Gorilla & Level 3 Decoration Meta",
+      "summary": "Train Gorilla tracks evenly to Lv 100 (Brutal Roar #1) and push Damage Reduction UR Decorations to Lv 3 before Lv 4+."
     }
   ]
 }

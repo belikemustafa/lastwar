@@ -6,7 +6,6 @@ window.LW.views.formations = function (container) {
   const formations = window.LW.data.FORMATIONS;
   const auras = window.LW.data.AURA_RULES;
   const ico = window.LW.icons;
-  const typeIcon = window.LW.typeIcon;
   let activeCat = 'All';
 
   function renderSlot(heroId) {
@@ -14,7 +13,7 @@ window.LW.views.formations = function (container) {
     if (!h) return '';
     return `
       <div class="slot-pill">
-        <div class="hero-emblem hero-emblem-mini type-${h.type}">${typeIcon(h.type)}</div>
+        <img src="${h.portrait}" alt="${h.name}" class="slot-portrait rarity-ring-${h.rarity}" loading="lazy" />
         <strong>${h.name}</strong>
         <small>${h.rarity} • ${h.role}</small>
       </div>
@@ -32,7 +31,7 @@ window.LW.views.formations = function (container) {
           <span class="badge badge-ur">${f.aura}</span>
           <span class="badge badge-muted">${f.category}</span>
         </div>
-        <h3 style="margin:0;font-family:var(--font-display);font-size:1.08rem;text-transform:uppercase;">${f.name}</h3>
+        <h3 style="margin:0;font-size:1.08rem;">${f.name}</h3>
 
         <div class="formation-pitch mt-12">
           <div class="pitch-row-label">Front Row — 2 Defenders</div>
@@ -45,21 +44,21 @@ window.LW.views.formations = function (container) {
 
         <div class="grid-2 mt-12">
           <div class="card-subtle" style="border-top:2px solid var(--success);">
-            <div class="text-xs text-success" style="font-family:var(--font-display);font-weight:700;">ADVANTAGE</div>
+            <div class="text-xs text-success" style="font-weight:800;">ADVANTAGE</div>
             <div class="text-xs text-muted mt-8">${f.beats}</div>
           </div>
           <div class="card-subtle" style="border-top:2px solid var(--danger);">
-            <div class="text-xs text-danger" style="font-family:var(--font-display);font-weight:700;">COUNTERED BY</div>
+            <div class="text-xs text-danger" style="font-weight:800;">COUNTERED BY</div>
             <div class="text-xs text-muted mt-8">${f.weakness}</div>
           </div>
         </div>
 
-        <div class="card-subtle mt-8" style="border-left:3px solid var(--gold);">
+        <div class="card-subtle mt-8" style="border-left:3px solid var(--accent);">
           <span class="text-xs"><strong>Tactical Note:</strong> ${f.keyTip}</span>
         </div>
 
         <div class="row-wrap mt-12">
-          <button class="btn btn-primary btn-sm" data-sim-formation="${f.id}">${ico.battle} Test in Sim</button>
+          <button class="btn btn-primary btn-sm" data-sim-formation="${f.id}">${ico.battle} Test in Battle Sim</button>
           <button class="btn btn-secondary btn-sm" data-load-advisor="${f.id}">${ico.advisor} Load in Advisor</button>
         </div>
       </article>
@@ -89,17 +88,17 @@ window.LW.views.formations = function (container) {
 
   container.innerHTML = `
     <div class="page-head">
-      <span class="eyebrow">SQUAD DEPLOYMENT DECKS</span>
+      <span class="eyebrow">REAL HERO DEPLOYMENT DECKS</span>
       <h1>Best Team Formations</h1>
-      <p>Proven PvP, Hybrid, F2P, and World Boss squad layouts with 2-Front / 3-Back placement and counter matchups.</p>
+      <p>Proven PvP, Hybrid, F2P, and World Boss squad layouts showing real in-game hero portraits and 2-Front / 3-Back counters.</p>
     </div>
 
-    <div class="card-flat" style="margin-bottom:14px;border-left:3px solid var(--gold);">
-      <div class="eyebrow">PROGRESSION ORDER FOR SERVER #1821</div>
+    <div class="card-indigo" style="margin-bottom:14px;">
+      <span class="badge" style="background:rgba(249,115,22,0.24);color:#fdba74;">SERVER #1821 BUILD ORDER</span>
       <div class="text-xs text-muted mt-8">
         <strong>Stage 1 (Pre-Season → S1):</strong> Max <strong>Mono-Tank</strong> first (Kimberly + Murphy carry everything).<br/>
-        <strong>Stage 2 (Season 2 → S3):</strong> Transition Squad 1/2 to <strong>Mono-Aircraft</strong> to dominate Tank servers.<br/>
-        <strong>Stage 3 (Season 3–5):</strong> Deploy <strong>Mono-Missile</strong> to punish Aircraft-heavy warzones.
+        <strong>Stage 2 (Season 2 → S3):</strong> Transition to <strong>Mono-Aircraft</strong> to dominate Tank servers.<br/>
+        <strong>Stage 3 (Season 4–7):</strong> Build <strong>Mono-Missile</strong> + Awaken S6/S7 Carries &amp; Defenders.
       </div>
     </div>
 
@@ -115,7 +114,7 @@ window.LW.views.formations = function (container) {
         ${auras.map((a) => `
           <div class="row-between card-subtle">
             <div>
-              <strong style="font-family:var(--font-display);font-size:0.88rem;text-transform:uppercase;">${a.label}</strong>
+              <strong style="font-size:0.88rem;">${a.label}</strong>
               <div class="text-xs text-muted">${a.desc}</div>
             </div>
             <span class="badge mono ${a.bonus === 20 ? 'badge-success' : a.bonus > 0 ? 'badge-warn' : 'badge-danger'}">+${a.bonus}%</span>

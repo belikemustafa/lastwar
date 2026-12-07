@@ -53,16 +53,18 @@ window.LW.getServerTime = function () {
   const rS = resetRem % 60;
   const resetStr = `${pad(rH)}h ${pad(rM)}m ${pad(rS)}s`;
 
-  // 4-hour Arms Race block (00, 04, 08, 12, 16, 20 ST)
+  // 4-hour Arms Race block (00, 04, 08, 12, 16, 20 ST — exact 6-block rotation)
   const blockIdx = Math.floor(hh / 4);
-  const blockNames = [
-    'City Building',
-    'Unit Progression',
-    'Tech Research',
-    'Drone Boost',
-    'Hero Advancement',
-    'City Building'
+  const blockSchedule = [
+    { label: 'Hero Advancement', short: 'Hero', time: '00:00' },
+    { label: 'Base Building', short: 'Build', time: '04:00' },
+    { label: 'Unit Progression', short: 'Units', time: '08:00' },
+    { label: 'Tech Research', short: 'Tech', time: '12:00' },
+    { label: 'Drone Boost', short: 'Drone', time: '16:00' },
+    { label: 'Hero Advancement', short: 'Hero', time: '20:00' }
   ];
+  const blockElapsed = secsSinceMidnight - (blockIdx * 4 * 3600);
+  const blockPct = Math.min(100, Math.round((blockElapsed / (4 * 3600)) * 100));
   const nextBlockSecs = ((blockIdx + 1) * 4 * 3600) - secsSinceMidnight;
   const aH = Math.floor(nextBlockSecs / 3600);
   const aM = Math.floor((nextBlockSecs % 3600) / 60);
@@ -80,7 +82,10 @@ window.LW.getServerTime = function () {
     dayIndex,
     resetStr,
     localResetStr,
-    armsRaceBlock: blockNames[blockIdx],
+    armsRaceBlock: blockSchedule[blockIdx].label,
+    armsRaceIdx: blockIdx,
+    armsRacePct: blockPct,
+    armsRaceSchedule: blockSchedule,
     armsRaceRem
   };
 };

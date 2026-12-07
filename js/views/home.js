@@ -7,74 +7,117 @@ window.LW.views.home = function (container) {
   const vsToday = window.LW.data.VS_SCHEDULE.find((d) => d.dayIndex === st.dayIndex) || window.LW.data.VS_SCHEDULE[0];
 
   container.innerHTML = `
-    <!-- Velvet Indigo Hero Stage (Welcoming & Modern like Reference Image 1) -->
+    <!-- Velvet Indigo Hero Stage -->
     <section class="cmd-hero">
       <div class="cmd-hero-grid">
         <div>
-          <span class="badge" style="background:rgba(249,115,22,0.22);color:#fdba74;border:1px solid rgba(251,146,60,0.45);">WARZONE #1821 OFFICIAL HUB</span>
-          <h1>Welcome to Server #1821 Command</h1>
-          <p>Your clean phone-first companion for heroes, formations, Overlord Gorilla, calculators, Desert Storm map assignments &amp; HD JPEG alliance guides.</p>
+          <span class="badge" style="background:rgba(249,115,22,0.22);color:#fdba74;border:1px solid rgba(251,146,60,0.45);">WARZONE #1821 • SEASONS 0–7</span>
+          <h1>Welcome to Server #1821 HQ</h1>
+          <p>Real in-game hero portraits, Overlord Gorilla, Desert Storm Battle Map Designer, live Arms Race / VS tracker, calculators &amp; HD JPEG alliance guides.</p>
           <div class="row-wrap">
-            <button class="btn btn-white btn-sm" data-route="desert-storm">Desert Storm Map</button>
-            <button class="btn btn-glass btn-sm" data-route="advisor">Analyze My Team</button>
+            <button class="btn btn-white btn-sm" data-route="desert-storm">Desert Storm Planner</button>
+            <button class="btn btn-glass btn-sm" data-route="heroes">All 31 Hero Cards</button>
           </div>
         </div>
 
         <div class="hero-showcase">
           <img src="assets/img/gorilla.jpg" alt="Overlord Gorilla" />
           <div style="min-width:0;">
-            <span class="badge" style="background:rgba(74,222,128,0.18);color:#4ade80;">LIVE SERVER CLOCK</span>
-            <div class="mono" style="font-size:1.15rem;font-weight:800;color:#ffffff;margin-top:4px;" id="liveServerTimeVal">${st.dayShort} ${st.timeStr}</div>
+            <span class="badge" style="background:rgba(74,222,128,0.18);color:#4ade80;">● LIVE SERVER #1821</span>
+            <div class="mono" style="font-size:1.18rem;font-weight:800;color:#ffffff;margin-top:4px;" id="liveServerTimeVal">${st.dayShort} ${st.timeStr}</div>
             <div class="text-xs" style="color:#bfc7df;margin-top:2px;">Reset in <strong id="liveResetVal" style="color:#fdba74;">${st.resetStr}</strong></div>
-            <div class="text-xs" style="color:#9ca5c2;margin-top:2px;">Arms Race: <span id="liveArmsVal">${st.armsRaceBlock}</span></div>
+            <div class="text-xs" style="color:#9ca5c2;margin-top:2px;">Now: <strong id="liveArmsVal" style="color:#ffffff;">${st.armsRaceBlock}</strong></div>
           </div>
         </div>
       </div>
     </section>
 
-    <!-- Vibrant Accent Ribbon Strip (Reference Image 1 Style!) -->
-    <div class="accent-ribbon">
-      <div class="ribbon-main">
+    <!-- Live NOW: 6-Block Arms Race Rotation & Active VS Duel (Inspired by lastwarsurvival.com/now!) -->
+    <div class="card mt-12">
+      <div class="row-between">
         <div>
-          <div style="font-size:0.68rem;font-weight:800;letter-spacing:0.08em;color:#fdba74;">TODAY'S VS DUEL • ${vsToday.day.toUpperCase()}</div>
-          <strong style="font-size:1.05rem;">${vsToday.theme} (${vsToday.vp})</strong>
-          <div class="text-xs" style="color:#cbd5e1;margin-top:2px;">Spend: ${vsToday.spend.slice(0, 2).join(' • ')}</div>
+          <span class="eyebrow">LIVE NOW ON SERVER #1821</span>
+          <h3 style="margin:2px 0 0;font-size:1.04rem;">Arms Race 24h Rotation &amp; Active VS</h3>
         </div>
-        <button class="btn btn-white btn-sm" data-route="levelup">VS Plan</button>
+        <span class="badge badge-success mono">ENDS IN ${st.armsRaceRem}</span>
       </div>
 
-      <button class="ribbon-pink" data-route="infographics" style="text-align:left;width:100%;">
-        <div>
-          <div style="font-size:0.68rem;font-weight:800;letter-spacing:0.08em;opacity:0.9;">ALLIANCE MEDIA VAULT</div>
-          <strong style="font-size:1.05rem;">15 HD JPEG Guides</strong>
-          <div class="text-xs" style="opacity:0.92;">One-tap save for chat</div>
+      <div class="arms-track mt-12">
+        ${st.armsRaceSchedule.map((b, i) => `
+          <div class="arms-pill ${i === st.armsRaceIdx ? 'active' : i < st.armsRaceIdx ? 'done' : ''}">
+            <small class="mono">${b.time}</small>
+            <strong>${b.short}</strong>
+          </div>
+        `).join('')}
+      </div>
+      <div class="bar-track mt-8" style="height:6px;">
+        <div class="bar-fill bar-amber" style="width:${st.armsRacePct}%;"></div>
+      </div>
+
+      <div class="accent-ribbon mt-12">
+        <div class="ribbon-main">
+          <div>
+            <div style="font-size:0.66rem;font-weight:800;letter-spacing:0.08em;color:#fdba74;">VS DUEL • ${vsToday.day.toUpperCase()} (${vsToday.vp})</div>
+            <strong style="font-size:1rem;">${vsToday.theme}</strong>
+            <div class="text-xs" style="color:#cbd5e1;margin-top:2px;">Spend: ${vsToday.spend.slice(0, 2).join(' • ')}</div>
+          </div>
+          <button class="btn btn-white btn-sm" data-route="levelup">VS Plan</button>
         </div>
-        <span style="background:rgba(255,255,255,0.25);padding:8px 12px;border-radius:999px;font-weight:800;font-size:0.78rem;">Download →</span>
-      </button>
+
+        <button class="ribbon-pink" data-route="infographics" style="text-align:left;width:100%;">
+          <div>
+            <div style="font-size:0.66rem;font-weight:800;letter-spacing:0.08em;opacity:0.9;">ALLIANCE MEDIA VAULT</div>
+            <strong style="font-size:1rem;">HD JPEG Infographics</strong>
+            <div class="text-xs" style="opacity:0.92;">17 guides ready for chat</div>
+          </div>
+          <span style="background:rgba(255,255,255,0.26);padding:7px 12px;border-radius:999px;font-weight:800;font-size:0.76rem;">Save →</span>
+        </button>
+      </div>
     </div>
 
-    <!-- Warm Pastel Bento Grid (Clean, Welcoming & Fast on Phone!) -->
-    <h2 class="section-title"><span class="st-text">Explore Warzone #1821 Tools</span> <small>TAP TO OPEN</small></h2>
+    <!-- Warm Pastel Bento Hub (Using Real In-Game Hero & Season Icons!) -->
+    <h2 class="section-title"><span class="st-text">Warzone #1821 Hub</span> <small>TAP ANY TOOL</small></h2>
     <div class="grid-2 grid-hub">
       <button class="bento-tile" data-route="heroes">
         <div class="bento-art bg-amber"><img src="assets/img/hero-kimberly.jpg" alt="Kimberly" /></div>
         <strong>Hero Cards (31)</strong>
-        <small>Portraits, gear, skills &amp; S1–S5 buffs</small>
+        <small>Real icons, gear, skills &amp; S1–S7 buffs</small>
         <div class="bento-foot"><span class="text-xs text-muted">UR / SSR / SR</span><span class="bento-pill">Open</span></div>
       </button>
 
+      <button class="bento-tile" data-route="desert-storm">
+        <div class="bento-art bg-peach"><img src="assets/img/ds-silo.png" alt="Desert Storm Silo" style="object-fit:contain;box-shadow:none;" /></div>
+        <strong>Desert Storm Map</strong>
+        <small>20-player roster, Team A/B &amp; HD JPEG</small>
+        <div class="bento-foot"><span class="text-xs text-muted">11 Nodes</span><span class="bento-pill">Design</span></div>
+      </button>
+
       <button class="bento-tile" data-route="gorilla">
-        <div class="bento-art bg-peach"><img src="assets/img/gorilla.jpg" alt="Overlord Gorilla" /></div>
+        <div class="bento-art bg-pink"><img src="assets/img/gorilla.jpg" alt="Overlord Gorilla" /></div>
         <strong>Overlord Gorilla</strong>
         <small>Rookie I costs, skills &amp; bonds</small>
         <div class="bento-foot"><span class="text-xs text-muted">Season 2+</span><span class="bento-pill">Open</span></div>
       </button>
 
-      <button class="bento-tile" data-route="desert-storm">
-        <div class="bento-art bg-pink"><span class="bento-svg">${ico.desert}</span></div>
-        <strong>Desert Storm Map</strong>
-        <small>Add player names &amp; download JPEG</small>
-        <div class="bento-foot"><span class="text-xs text-muted">11 Nodes</span><span class="bento-pill">Design</span></div>
+      <button class="bento-tile" data-route="seasons">
+        <div class="bento-art bg-mint"><img src="assets/img/season-s6.jpg" alt="Season 6" /></div>
+        <strong>Seasons S0–S7</strong>
+        <small>Live S6 Rainforest &amp; New S7 Golden Realm</small>
+        <div class="bento-foot"><span class="text-xs text-muted">S6 / S7 Live</span><span class="bento-pill">Maps</span></div>
+      </button>
+
+      <button class="bento-tile" data-route="formations">
+        <div class="bento-art bg-sky"><img src="assets/img/hero-dva.jpg" alt="Formations" /></div>
+        <strong>Best Formations</strong>
+        <small>Meta Tank, Air, Missile &amp; F2P decks</small>
+        <div class="bento-foot"><span class="text-xs text-muted">2F / 3B</span><span class="bento-pill">Decks</span></div>
+      </button>
+
+      <button class="bento-tile" data-route="battle">
+        <div class="bento-art bg-lilac"><img src="assets/img/hero-tesla.jpg" alt="Battle Sim" /></div>
+        <strong>5v5 Battle Sim</strong>
+        <small>Real portraits, counters &amp; combat log</small>
+        <div class="bento-foot"><span class="text-xs text-muted">Arena</span><span class="bento-pill">Fight</span></div>
       </button>
 
       <button class="bento-tile" data-route="calculators">
@@ -84,58 +127,37 @@ window.LW.views.home = function (container) {
         <div class="bento-foot"><span class="text-xs text-muted">4 Tools</span><span class="bento-pill">Calc</span></div>
       </button>
 
-      <button class="bento-tile" data-route="formations">
-        <div class="bento-art bg-mint"><img src="assets/img/hero-dva.jpg" alt="Formations" /></div>
-        <strong>Best Formations</strong>
-        <small>Meta Tank, Air, Missile &amp; F2P</small>
-        <div class="bento-foot"><span class="text-xs text-muted">2F / 3B</span><span class="bento-pill">Decks</span></div>
-      </button>
-
-      <button class="bento-tile" data-route="battle">
-        <div class="bento-art bg-lilac"><img src="assets/img/hero-tesla.jpg" alt="Battle Sim" /></div>
-        <strong>5v5 Battle Sim</strong>
-        <small>Custom fights with counters &amp; drone</small>
-        <div class="bento-foot"><span class="text-xs text-muted">Live Sim</span><span class="bento-pill">Fight</span></div>
-      </button>
-
       <button class="bento-tile" data-route="tactics">
-        <div class="bento-art bg-sky"><span class="bento-svg">${ico.formations}</span></div>
-        <strong>Tactics Cards</strong>
-        <small>S4 PvE Purgatory vs PvP Full Sets</small>
-        <div class="bento-foot"><span class="text-xs text-muted">Season 4+</span><span class="bento-pill">Sets</span></div>
-      </button>
-
-      <button class="bento-tile" data-route="decorations">
-        <div class="bento-art bg-amber"><img src="assets/img/gear-railgun.svg" alt="Decorations" /></div>
-        <strong>Decorations</strong>
-        <small>Lv 3 Damage Reduction tier list</small>
-        <div class="bento-foot"><span class="text-xs text-muted">S+ → C</span><span class="bento-pill">Tiers</span></div>
+        <div class="bento-art bg-amber"><img src="assets/img/gear-railgun.svg" alt="Tactics & Deco" /></div>
+        <strong>Cards &amp; Decos</strong>
+        <small>S4 Tactics Sets &amp; Lv 3 Deco Tier List</small>
+        <div class="bento-foot"><span class="text-xs text-muted">Priority</span><span class="bento-pill">Guide</span></div>
       </button>
     </div>
 
-    <!-- Indigo Spotlight Card + Quick Links (Reference Image 1 Bottom Right Bento!) -->
+    <!-- Indigo Spotlight Card + Quick Advisor -->
     <div class="grid-2 mt-16">
       <div class="card-indigo">
-        <span class="badge" style="background:rgba(249,115,22,0.25);color:#fdba74;">PERSONALIZED DIAGNOSTIC</span>
-        <h3 style="margin:8px 0 6px;font-size:1.15rem;">Upgrade My Squad</h3>
-        <p class="text-xs text-muted mt-0">Enter your 5 heroes, stars, gear &amp; HQ to get your exact upgrade roadmap.</p>
+        <span class="badge" style="background:rgba(249,115,22,0.25);color:#fdba74;">PERSONALIZED SQUAD AUDIT</span>
+        <h3 style="margin:8px 0 6px;font-size:1.15rem;">Upgrade My Team</h3>
+        <p class="text-xs text-muted mt-0">Input your 5 heroes, stars, gear &amp; HQ for an instant prioritized upgrade plan.</p>
         <button class="btn btn-primary btn-sm mt-8" data-route="advisor">Open Team Advisor</button>
       </div>
 
       <div class="card" style="display:flex;flex-direction:column;justify-content:space-between;">
         <div>
-          <span class="eyebrow">SEASONS 1–5 &amp; POWERUPS</span>
-          <h3 style="margin:4px 0 6px;font-size:1.1rem;">Seasonal Guides &amp; Scaling</h3>
-          <p class="text-xs text-muted mt-0">Crimson Plague, Polar Storm, Golden Kingdom, Evernight Isle &amp; Wild West loops.</p>
+          <span class="eyebrow">POWERUPS &amp; FAST GROWTH</span>
+          <h3 style="margin:4px 0 6px;font-size:1.1rem;">Scale Power Faster</h3>
+          <p class="text-xs text-muted mt-0">Interactive Squad 1 powerup sliders, HQ 15→35 rush &amp; store buying rules.</p>
         </div>
         <div class="row-wrap mt-8">
-          <button class="btn btn-secondary btn-sm" data-route="seasons">Seasons 1–5</button>
           <button class="btn btn-secondary btn-sm" data-route="powerups">Powerups</button>
+          <button class="btn btn-secondary btn-sm" data-route="levelup">Level Up Fast</button>
         </div>
       </div>
     </div>
 
-    <!-- Official Last War Live Sync Feed -->
+    <!-- Official Live Sync Feed -->
     <h2 class="section-title"><span class="st-text">Official Last War Live Feed</span> <small>LASTWAR.COM</small></h2>
     <div class="card" id="officialFeedBox">
       <div class="text-xs text-muted mono">Connecting to official feed...</div>
@@ -179,12 +201,7 @@ window.LW.views.home = function (container) {
         if (manual) window.LW.toast('Checked latest official Last War feed');
       })
       .catch(() => {
-        box.innerHTML = `
-          <div class="row-between">
-            <span class="badge badge-ur">OFFICIAL LINKS</span>
-            <a class="btn btn-secondary btn-sm" href="https://www.lastwar.com" target="_blank" rel="noopener noreferrer" style="text-decoration:none;">Open lastwar.com ↗</a>
-          </div>
-        `;
+        box.innerHTML = `<a class="btn btn-secondary btn-sm" href="https://www.lastwar.com" target="_blank" rel="noopener noreferrer" style="text-decoration:none;">Open lastwar.com ↗</a>`;
       });
   }
 

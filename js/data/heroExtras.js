@@ -1,20 +1,8 @@
 window.LW = window.LW || {};
 window.LW.data = window.LW.data || {};
 
-// Enriches all 31 heroes with portrait photos, Mythic gear & skill art, upgrade priority, and Season 1-5 hero buffs
+// Enriches ALL 31 heroes with their REAL in-game cropped portraits, gear/skill art, upgrade priority & Season 1-7 buffs
 (function () {
-  const PORTRAIT_MAP = {
-    kimberly: 'assets/img/hero-kimberly.jpg',
-    dva: 'assets/img/hero-dva.jpg',
-    schuyler: 'assets/img/hero-schuyler.jpg',
-    morrison: 'assets/img/hero-morrison.jpg',
-    tesla: 'assets/img/hero-tesla.jpg',
-    fiona: 'assets/img/hero-fiona.jpg',
-    adam: 'assets/img/hero-adam.jpg',
-    mcgregor: 'assets/img/hero-mcgregor.jpg',
-    mason: 'assets/img/hero-mason.jpg'
-  };
-
   window.LW.data.GEAR_ART = {
     railgun: { name: 'M5-A Railgun', short: 'Railgun', img: 'assets/img/gear-railgun.svg', stat: 'ATK + Crit' },
     chip: { name: 'M5-A Data Chip', short: 'Chip', img: 'assets/img/gear-chip.svg', stat: 'ATK + Skill' },
@@ -30,30 +18,8 @@ window.LW.data = window.LW.data || {};
     return 'assets/img/skill-attack.jpg';
   };
 
-  // Generates a crisp tactical game portrait card for heroes without a separate raster file
   window.LW.data.renderHeroPortrait = function (h, cls = 'hero-photo') {
-    if (h.portrait) {
-      return `<img src="${h.portrait}" alt="${h.name}" class="${cls}" loading="lazy" />`;
-    }
-    const palette = h.type === 'Tank'
-      ? { bg1: '#113322', bg2: '#09131c', acc: '#2ecc71', rim: h.rarity === 'UR' ? '#f0b429' : h.rarity === 'SSR' ? '#b06bf9' : '#4d94ff' }
-      : h.type === 'Aircraft'
-        ? { bg1: '#0c304a', bg2: '#09131c', acc: '#38bdf8', rim: h.rarity === 'UR' ? '#f0b429' : h.rarity === 'SSR' ? '#b06bf9' : '#4d94ff' }
-        : { bg1: '#3b0c1b', bg2: '#09131c', acc: '#f43f5e', rim: h.rarity === 'UR' ? '#f0b429' : h.rarity === 'SSR' ? '#b06bf9' : '#4d94ff' };
-    const initials = h.name.slice(0, 2).toUpperCase();
-    const roleTag = h.role === 'Defense' ? 'SHIELD' : h.role === 'Support' ? 'BUFF' : 'STRIKE';
-    return `
-      <div class="${cls} hero-svg-portrait" style="background:radial-gradient(circle at 50% 28%, ${palette.bg1}, ${palette.bg2});border-color:${palette.rim};">
-        <svg viewBox="0 0 120 120" xmlns="http://www.w3.org/2000/svg" aria-label="${h.name}">
-          <circle cx="60" cy="40" r="20" fill="${palette.acc}" fill-opacity="0.22" stroke="${palette.rim}" stroke-width="2.2"/>
-          <path d="M44 37 H76 L72 45 H48 Z" fill="${palette.rim}" fill-opacity="0.85"/>
-          <path d="M22 108 C24 76, 40 66, 60 66 C80 66, 96 76, 98 108 Z" fill="${palette.acc}" fill-opacity="0.2" stroke="${palette.acc}" stroke-width="2"/>
-          <polygon points="60,72 72,82 60,96 48,82" fill="${palette.rim}" fill-opacity="0.28" stroke="${palette.rim}" stroke-width="1.6"/>
-          <text x="60" y="86" fill="#ffffff" font-family="monospace,sans-serif" font-size="11" font-weight="900" text-anchor="middle">${initials}</text>
-          <text x="60" y="114" fill="${palette.acc}" font-family="monospace,sans-serif" font-size="8.5" font-weight="800" text-anchor="middle">${roleTag}</text>
-        </svg>
-      </div>
-    `;
+    return `<img src="${h.portrait}" alt="${h.name}" class="${cls}" loading="lazy" />`;
   };
 
   function getGearKeys(role) {
@@ -62,12 +28,14 @@ window.LW.data = window.LW.data || {};
   }
 
   function getUpgradeMeta(h) {
-    if (h.id === 'kimberly') return { rank: '#1 TANK CARRY', starTarget: '5★ + EW 20', badgeCls: 'badge-ur' };
-    if (h.id === 'dva') return { rank: '#1 AIR CARRY', starTarget: '5★ + EW 20', badgeCls: 'badge-ur' };
+    if (h.id === 'kimberly') return { rank: '#1 TANK CARRY', starTarget: '5★ + EW 20 → S6 Awaken', badgeCls: 'badge-ur' };
+    if (h.id === 'dva') return { rank: '#1 AIR CARRY', starTarget: '5★ + EW 20 → S6 Awaken', badgeCls: 'badge-ur' };
     if (h.id === 'lucius') return { rank: '#1 AIR / HYBRID TANK', starTarget: '5★ + EW 20', badgeCls: 'badge-ur' };
-    if (h.id === 'murphy') return { rank: '#1 TANK DEFENDER', starTarget: '5★ + EW 20', badgeCls: 'badge-ur' };
-    if (h.id === 'tesla') return { rank: '#1 MISSILE CARRY', starTarget: '5★ + EW 20', badgeCls: 'badge-ur' };
-    if (h.id === 'adam') return { rank: '#1 MISSILE TANK', starTarget: '5★ + EW 20', badgeCls: 'badge-ur' };
+    if (h.id === 'murphy') return { rank: '#1 TANK DEFENDER', starTarget: '5★ + EW 20 → S7 Awaken', badgeCls: 'badge-ur' };
+    if (h.id === 'carlie') return { rank: 'CORE AIR DEFENDER', starTarget: '5★ + EW 20 → S7 Awaken', badgeCls: 'badge-ur' };
+    if (h.id === 'mcgregor') return { rank: 'CORE MISSILE TANK', starTarget: '5★ + EW 20 → S7 Awaken', badgeCls: 'badge-ur' };
+    if (h.id === 'tesla') return { rank: '#1 MISSILE CARRY', starTarget: '5★ + EW 20 → S6 Awaken', badgeCls: 'badge-ur' };
+    if (h.id === 'adam') return { rank: '#1 MISSILE COUNTER', starTarget: '5★ + EW 20', badgeCls: 'badge-ur' };
     if (h.id === 'schuyler') return { rank: 'S+ BACKLINE STUN', starTarget: '5★ + EW 20', badgeCls: 'badge-ur' };
     if (h.id === 'stetmann') return { rank: '#2 TANK DPS', starTarget: '5★ + EW 10/20', badgeCls: 'badge-ur' };
     if (h.id === 'marshall') return { rank: 'CORE SUPPORT BUFF', starTarget: '4★ → 5★ + EW 10', badgeCls: 'badge-ur' };
@@ -84,86 +52,84 @@ window.LW.data = window.LW.data || {};
     if (h.id === 'mason') {
       return [
         { s: 'S1', buff: 'UR PROMOTION UNLOCKED — Huge PvE/Boss ATK scaling + Wall of Honor shard refund.' },
-        { s: 'S2', buff: 'Stays #1 World Boss Tank backline buffer alongside Kimberly & Marshall.' },
-        { s: 'S3', buff: 'Top Spice / Wanted Boss damage booster (use Stetmann for PvP).' },
-        { s: 'S4', buff: 'Pairs with PvE Purgatory Tactics Cards for massive boss milestone chests.' },
-        { s: 'S5', buff: 'Permanent World Boss & Squad 2 Tank staple.' }
+        { s: 'S2–S3', buff: 'Remains #1 World Boss backline Tank buffer alongside Kimberly & Marshall.' },
+        { s: 'S4–S5', buff: 'Pairs with PvE Purgatory Tactics Cards for massive boss milestone chests.' },
+        { s: 'S6–S7', buff: 'Permanent World Boss & Farm Combat Plan staple.' }
       ];
     }
     if (h.id === 'violet') {
       return [
-        { s: 'S1', buff: 'Best F2P Tank frontline next to Murphy; strong anti-zombie DoT.' },
+        { s: 'S1', buff: 'Strong F2P Tank frontline partner next to Murphy.' },
         { s: 'S2', buff: 'UR PROMOTION UNLOCKED — Major HP/DEF stat jump & stronger barrier.' },
-        { s: 'S3', buff: 'Solid Squad 2 Tank defender once Williams / UR Scarlett anchor Squad 1.' },
-        { s: 'S4', buff: 'Scales with Tank Garrison Tactics Cards & Virus Resistance buffs.' },
-        { s: 'S5', buff: 'Reliable secondary Tank frontline.' }
+        { s: 'S3–S5', buff: 'Reliable Tank Squad 2 frontline anchor.' },
+        { s: 'S6–S7', buff: 'Secondary Tank march / Sanctuary defense option.' }
       ];
     }
     if (h.id === 'scarlett') {
       return [
-        { s: 'S1', buff: 'Strongest early SSR PvP shield tank before 4★ Williams.' },
-        { s: 'S2', buff: 'Prep 5★ Scarlett + Legendary Hero Badge for Season 3.' },
-        { s: 'S3', buff: 'UR PROMOTION UNLOCKED — Top-tier frontline shield scaling in PvP!' },
-        { s: 'S4', buff: 'Great synergy with Bloody Recovery / Garrison Tactics Cards.' },
-        { s: 'S5', buff: 'Endgame-viable Tank frontline defender.' }
+        { s: 'S1–S2', buff: 'Best early SSR PvP shield tank; prep 5★ + Legendary Badge for S3.' },
+        { s: 'S3', buff: 'UR PROMOTION UNLOCKED — Elite frontline shield scaling rivals UR tanks!' },
+        { s: 'S4–S5', buff: 'Pairs with Bloody Recovery / Garrison Tactics Cards.' },
+        { s: 'S6–S7', buff: 'Strong Tank defender for Temple & Sanctuary holds.' }
       ];
     }
     if (h.id === 'sarah') {
       return [
-        { s: 'S1', buff: 'Early Aircraft support placeholder.' },
-        { s: 'S2', buff: 'Helpful Aircraft World Boss damage booster.' },
-        { s: 'S3', buff: 'Prep 5★ Sarah + Legendary Hero Badge for Season 4.' },
-        { s: 'S4', buff: 'UR PROMOTION UNLOCKED — Big Aircraft support & Boss/PvE buff spike.' },
-        { s: 'S5', buff: 'Core Aircraft PvE Boss & secondary Air march booster.' }
+        { s: 'S1–S3', buff: 'Early Air support; prep 5★ Sarah + Legendary Badge for S4.' },
+        { s: 'S4', buff: 'UR PROMOTION UNLOCKED — Huge Aircraft support & Boss/PvE buff jump!' },
+        { s: 'S5–S7', buff: 'Core Aircraft World Boss & secondary Air march booster.' }
       ];
     }
     if (h.id === 'venom') {
       return [
-        { s: 'S1', buff: 'Early Missile DoT filler for Squad 3.' },
-        { s: 'S2', buff: 'Bench while building Tank/Air.' },
-        { s: 'S3', buff: 'Secondary Missile attacker.' },
-        { s: 'S4', buff: 'Prep 5★ Venom + Legendary Hero Badge for Season 5.' },
-        { s: 'S5', buff: 'UR PROMOTION UNLOCKED (Wild West) — Massive Missile DoT & stat boost.' }
+        { s: 'S1–S4', buff: 'Early Missile DoT filler; prep 5★ Venom + Legendary Badge for S5.' },
+        { s: 'S5', buff: 'UR PROMOTION UNLOCKED (Wild West) — Massive Missile DoT & stat boost.' },
+        { s: 'S6–S7', buff: 'Strong Missile counter filler alongside Tesla & Adam.' }
       ];
     }
+
+    const s6Awaken = ['kimberly', 'dva', 'tesla'].includes(h.id)
+      ? 'HERO AWAKENING UNLOCKED (S6 Shadow Rainforest) — Massive awakened skill transformation & DPS ceiling!'
+      : '4v4 Deepwood vs Wetland faction warfare; Fungus Institute Virus Resistance + Altar buffs apply.';
+    const s7Awaken = ['murphy', 'carlie', 'mcgregor'].includes(h.id)
+      ? 'HERO AWAKENING UNLOCKED (S7 Golden Realm) — Awakened frontline durability dominates 30-Temple & Arena meta!'
+      : 'Combat Plans (Attack/Support/Farm) + 3-Temple Alliance Skill buffs scale late-game power.';
+
     if (h.type === 'Tank' && h.rarity === 'UR') {
       return [
         { s: 'S1', buff: 'S+ Peak Meta: Mono-Tank dominates Crimson Plague PvP & Doom Walkers; EW Lv 1–20 starts.' },
         { s: 'S2', buff: 'Overlord Gorilla deployment adds +1.5M–3M power to Tank Squad 1.' },
-        { s: 'S3', buff: 'EW Lv 20 (+7.5% ALL Tanks per hero) stacks up to +37.5% squad stats!' },
-        { s: 'S4', buff: 'Tank ATK% / Garrison Tactics Cards + T11 Off-Season revitalizes Tank PvP.' },
-        { s: 'S5', buff: 'Hard-counters Season 5 Missile meta (+20% counter advantage).' }
+        { s: 'S3', buff: 'EW Lv 20 (+7.5% ALL Tanks per hero) stacks up to +37.5% total squad stats!' },
+        { s: 'S4–S5', buff: 'Tank Tactics Cards + T11 Off-Season revitalizes Tank vs rising Missile meta.' },
+        { s: 'S6', buff: s6Awaken },
+        { s: 'S7', buff: s7Awaken }
       ];
     }
     if (h.type === 'Aircraft' && h.rarity === 'UR') {
       return [
-        { s: 'S1', buff: 'Prep phase: Gather shards for Lucius & DVA to counter Tank servers.' },
-        { s: 'S2', buff: 'S+ META TAKEOVER: Aircraft shreds Tank servers (+20% counter + Energy shields).' },
-        { s: 'S3', buff: 'PvP King: Lucius & DVA EW Lv 20 (+7.5% All Air) dominate Spice Wars & Desert Storm.' },
-        { s: 'S4', buff: 'Pairs with UR Sarah, Quick March Tactics Cards & T11 Air troops.' },
-        { s: 'S5', buff: 'Elite vs Tanks; scout carefully to dodge whale Missile marches.' }
+        { s: 'S1', buff: 'Prep phase: Gather shards for Lucius & DVA to counter Tank-heavy servers.' },
+        { s: 'S2–S3', buff: 'S+ META KING: Aircraft crushes Tank servers (+20% counter + Energy shields) + EW Lv 20.' },
+        { s: 'S4–S5', buff: 'Pairs with UR Sarah, Quick March Tactics Cards & T11 Air troops.' },
+        { s: 'S6', buff: s6Awaken },
+        { s: 'S7', buff: s7Awaken }
       ];
     }
     if (h.type === 'Missile' && h.rarity === 'UR') {
       return [
-        { s: 'S1', buff: 'Low early priority — loses to Tank meta; hold shards quietly.' },
-        { s: 'S2', buff: 'Build as Squad 2/3 anti-Air counter as whales pivot to Aircraft.' },
-        { s: 'S3', buff: 'HUGE SPIKE: Tesla/Adam/Swift EW Lv 20 deletes Air servers in Spice Wars!' },
-        { s: 'S4', buff: 'Missile Tactics Cards + T11 unlock pushes Missile into top whale tier.' },
-        { s: 'S5', buff: 'S+ Endgame Apex: Wild West meta + UR Venom synergy rules Air-heavy warzones.' }
+        { s: 'S1–S2', buff: 'Hold shards early; start building Squad 2/3 anti-Air counter as servers pivot Air.' },
+        { s: 'S3–S5', buff: 'S+ ANTI-AIR APEX: Tesla/Adam/Swift EW Lv 20 + UR Venom shred Aircraft servers.' },
+        { s: 'S6', buff: s6Awaken },
+        { s: 'S7', buff: s7Awaken }
       ];
     }
     return [
-      { s: 'S1', buff: 'Early placeholder — replace with UR / UR-promo heroes.' },
-      { s: 'S2', buff: 'Gathering / Squad 3 utility only.' },
-      { s: 'S3', buff: 'Gathering march only.' },
-      { s: 'S4', buff: 'Keep low investment.' },
-      { s: 'S5', buff: 'Gathering march only.' }
+      { s: 'S1', buff: 'Early transition placeholder — replace with UR / UR-promo heroes.' },
+      { s: 'S2–S7', buff: 'Gathering / utility march only — save resources for UR Squads.' }
     ];
   }
 
   window.LW.data.HEROES.forEach((h) => {
-    h.portrait = PORTRAIT_MAP[h.id] || null;
+    h.portrait = `assets/img/hero-${h.id}.jpg`;
     h.gearKeys = getGearKeys(h.role);
     h.upgradeMeta = getUpgradeMeta(h);
     h.seasonBuffs = getSeasonBuffs(h);

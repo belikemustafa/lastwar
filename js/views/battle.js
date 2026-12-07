@@ -57,7 +57,7 @@ window.LW.views.battle = function (container) {
     editorEl.innerHTML = `
       <div class="row-between" style="margin-bottom:10px;">
         <div>
-          <strong style="font-family:var(--font-display);text-transform:uppercase;color:${editSide === 'A' ? '#38bdf8' : '#fb7185'};">Team ${editSide}: ${team.name}</strong>
+          <strong style="color:${editSide === 'A' ? 'var(--info)' : 'var(--danger)'};">Team ${editSide}: ${team.name}</strong>
           <div class="text-xs text-muted mono">${est.aura.label} • ${est.totalMillions}M EST.</div>
         </div>
       </div>
@@ -106,21 +106,25 @@ window.LW.views.battle = function (container) {
       </div>
 
       <div class="stack mt-12" style="gap:7px;">
-        ${team.slots.map((s, idx) => `
-          <div class="card-subtle" style="padding:8px 10px;">
-            <div style="display:grid;grid-template-columns:1.5fr 0.65fr 0.7fr 0.7fr;gap:5px;align-items:center;">
-              <select class="select b-hero" data-idx="${idx}" style="padding:6px;font-size:0.82rem;">
-                ${heroOptions(s.heroId)}
-              </select>
-              <select class="select b-stars mono" data-idx="${idx}" style="padding:6px;font-size:0.8rem;">
-                ${[1, 2, 3, 4, 5].map((st) => `<option value="${st}" ${s.stars === st ? 'selected' : ''}>${st}★</option>`).join('')}
-              </select>
-              <input type="number" class="input b-lv mono" data-idx="${idx}" min="1" max="175" value="${s.level}" style="padding:6px;font-size:0.8rem;" />
-              <input type="number" class="input b-ew mono" data-idx="${idx}" min="0" max="30" value="${s.ew}" style="padding:6px;font-size:0.8rem;" />
+        ${team.slots.map((s, idx) => {
+          const h = window.LW.data.getHeroById(s.heroId);
+          return `
+            <div class="card-subtle" style="padding:8px 10px;display:flex;align-items:center;gap:9px;">
+              ${h ? `<img src="${h.portrait}" alt="${h.name}" style="width:38px;height:38px;border-radius:9px;object-fit:cover;flex-shrink:0;" />` : ''}
+              <div style="flex:1;min-width:0;">
+                <div style="display:grid;grid-template-columns:1.5fr 0.65fr 0.7fr 0.7fr;gap:5px;align-items:center;">
+                  <select class="select b-hero" data-idx="${idx}" style="padding:6px;font-size:0.8rem;">${heroOptions(s.heroId)}</select>
+                  <select class="select b-stars mono" data-idx="${idx}" style="padding:6px;font-size:0.78rem;">
+                    ${[1, 2, 3, 4, 5].map((st) => `<option value="${st}" ${s.stars === st ? 'selected' : ''}>${st}★</option>`).join('')}
+                  </select>
+                  <input type="number" class="input b-lv mono" data-idx="${idx}" min="1" max="175" value="${s.level}" style="padding:6px;font-size:0.78rem;" />
+                  <input type="number" class="input b-ew mono" data-idx="${idx}" min="0" max="30" value="${s.ew}" style="padding:6px;font-size:0.78rem;" />
+                </div>
+                <div class="text-xs text-dim mono" style="margin-top:3px;">${slotNames[idx].toUpperCase()} • STARS • LV • EW</div>
+              </div>
             </div>
-            <div class="text-xs text-dim mono" style="margin-top:3px;">${slotNames[idx].toUpperCase()} • STARS • LV • EW</div>
-          </div>
-        `).join('')}
+          `;
+        }).join('')}
       </div>
     `;
 
@@ -153,7 +157,6 @@ window.LW.views.battle = function (container) {
     editorEl.querySelector('#edDrone').addEventListener('input', (e) => { team.droneLevel = Number(e.target.value); renderEditor(); });
     editorEl.querySelector('#edTech').addEventListener('input', (e) => { team.techBonus = Number(e.target.value); renderEditor(); });
     editorEl.querySelector('#edGorilla').addEventListener('change', (e) => { team.hasGorilla = e.target.checked; renderEditor(); });
-
     editorEl.querySelectorAll('.b-hero').forEach((el) => el.addEventListener('change', (e) => { team.slots[Number(e.target.dataset.idx)].heroId = e.target.value; renderEditor(); }));
     editorEl.querySelectorAll('.b-stars').forEach((el) => el.addEventListener('change', (e) => { team.slots[Number(e.target.dataset.idx)].stars = Number(e.target.value); renderEditor(); }));
     editorEl.querySelectorAll('.b-lv').forEach((el) => el.addEventListener('change', (e) => { team.slots[Number(e.target.dataset.idx)].level = Math.max(1, Math.min(175, Number(e.target.value) || 100)); renderEditor(); }));
@@ -175,52 +178,59 @@ window.LW.views.battle = function (container) {
       const hpPct = Math.round((Math.max(0, u.hp) / u.maxHp) * 100);
       const dmgPct = Math.round((u.dmgDealt / maxDmg) * 100);
       return `
-        <div class="arena-unit ${u.hp <= 0 ? 'ko' : ''}">
-          <div class="row-between">
-            <strong class="text-sm" style="font-family:var(--font-display);text-transform:uppercase;">${u.hero.name} <span class="text-xs text-muted mono">${u.row[0]} • ${u.stars}★</span></strong>
-            <span class="text-xs mono ${u.hp <= 0 ? 'text-danger' : 'text-success'}">${u.hp <= 0 ? 'K.O.' : hpPct + '% HP'}</span>
-          </div>
-          <div class="bar-track mt-8" style="height:5px;">
-            <div class="bar-fill ${u.hp > 0 ? 'bar-green' : 'bar-rose'}" style="width:${hpPct}%;"></div>
-          </div>
-          <div class="row-between" style="margin-top:5px;">
-            <span class="text-xs text-muted mono">DMG ${u.dmgDealt.toLocaleString()}</span>
-            <span class="text-xs text-muted mono">TANKED ${u.dmgTaken.toLocaleString()}</span>
-          </div>
-          <div class="bar-track" style="height:4px;margin-top:3px;">
-            <div class="bar-fill ${barCls}" style="width:${dmgPct}%;"></div>
+        <div class="arena-unit ${u.hp <= 0 ? 'ko' : ''}" style="display:flex;gap:10px;align-items:center;">
+          <img src="${u.hero.portrait}" alt="${u.hero.name}" style="width:46px;height:46px;border-radius:10px;object-fit:cover;flex-shrink:0;border:2px solid ${u.hp <= 0 ? 'var(--danger)' : 'var(--line-strong)'};" />
+          <div style="flex:1;min-width:0;">
+            <div class="row-between">
+              <strong class="text-sm">${u.hero.name} <span class="text-xs text-muted mono">${u.row[0]} • ${u.stars}★</span></strong>
+              <span class="text-xs mono ${u.hp <= 0 ? 'text-danger' : 'text-success'}">${u.hp <= 0 ? 'K.O.' : hpPct + '% HP'}</span>
+            </div>
+            <div class="bar-track mt-8" style="height:5px;">
+              <div class="bar-fill ${u.hp > 0 ? 'bar-green' : 'bar-rose'}" style="width:${hpPct}%;"></div>
+            </div>
+            <div class="row-between" style="margin-top:4px;">
+              <span class="text-xs text-muted mono">DMG ${u.dmgDealt.toLocaleString()}</span>
+              <span class="text-xs text-muted mono">TANK ${u.dmgTaken.toLocaleString()}</span>
+            </div>
+            <div class="bar-track" style="height:4px;margin-top:3px;">
+              <div class="bar-fill ${barCls}" style="width:${dmgPct}%;"></div>
+            </div>
           </div>
         </div>
       `;
     }).join('');
 
-    // Clean any emojis out of simulator log text
     const cleanLog = (txt) => txt.replace(/[\u{1F300}-\u{1FAFF}\u{2600}-\u{27BF}]/gu, '').trim();
 
     out.innerHTML = `
       <div class="arena-box">
-        <div style="text-align:center;margin-bottom:12px;">
-          <span class="badge badge-ur mono">${res.roundsPlayed} ROUNDS SIMULATED</span>
-          <h2 style="margin:6px 0 4px;font-family:var(--font-display);font-size:1.3rem;color:${res.winner === 'A' ? '#38bdf8' : res.winner === 'B' ? '#fb7185' : 'var(--gold)'};">${winnerText}</h2>
+        <div class="card-indigo" style="text-align:center;margin-bottom:14px;">
+          <span class="badge" style="background:rgba(249,115,22,0.24);color:#fdba74;">${res.roundsPlayed} ROUNDS SIMULATED</span>
+          <h2 style="margin:8px 0 4px;font-size:1.25rem;color:#ffffff;">${winnerText}</h2>
           <div class="text-xs text-muted">${res.counterNote}</div>
-          ${res.mvp ? `<div class="mt-8"><span class="badge badge-ur mono">MVP: ${res.mvp.hero.name.toUpperCase()} (TEAM ${res.mvp.side}) — ${res.mvp.dmgDealt.toLocaleString()} DMG</span></div>` : ''}
+          ${res.mvp ? `
+            <div style="display:inline-flex;align-items:center;gap:8px;margin-top:10px;background:rgba(255,255,255,0.1);padding:6px 12px;border-radius:999px;">
+              <img src="${res.mvp.hero.portrait}" alt="${res.mvp.hero.name}" style="width:26px;height:26px;border-radius:999px;object-fit:cover;" />
+              <span class="text-xs mono" style="color:#fde68a;font-weight:800;">MVP: ${res.mvp.hero.name.toUpperCase()} — ${res.mvp.dmgDealt.toLocaleString()} DMG</span>
+            </div>
+          ` : ''}
         </div>
 
         <div class="arena-teams">
           <div>
             <div class="row-between" style="margin-bottom:6px;">
-              <strong style="font-family:var(--font-display);text-transform:uppercase;color:#38bdf8;">Team A: ${res.sideA.name}</strong>
+              <strong style="color:var(--info);">Team A: ${res.sideA.name}</strong>
               <span class="badge badge-muted mono">${res.sideA.hpPct}% HP</span>
             </div>
-            <div class="stack" style="gap:6px;">${renderUnitList(res.sideA, 'bar-cyan')}</div>
+            <div class="stack" style="gap:7px;">${renderUnitList(res.sideA, 'bar-cyan')}</div>
           </div>
 
           <div>
             <div class="row-between" style="margin-bottom:6px;">
-              <strong style="font-family:var(--font-display);text-transform:uppercase;color:#fb7185;">Team B: ${res.sideB.name}</strong>
+              <strong style="color:var(--danger);">Team B: ${res.sideB.name}</strong>
               <span class="badge badge-muted mono">${res.sideB.hpPct}% HP</span>
             </div>
-            <div class="stack" style="gap:6px;">${renderUnitList(res.sideB, 'bar-rose')}</div>
+            <div class="stack" style="gap:7px;">${renderUnitList(res.sideB, 'bar-rose')}</div>
           </div>
         </div>
 
@@ -238,9 +248,9 @@ window.LW.views.battle = function (container) {
 
   container.innerHTML = `
     <div class="page-head">
-      <span class="eyebrow">TACTICAL COMBAT ENGINE</span>
-      <h1>Custom 5v5 Battle Simulator</h1>
-      <p>Test any two squads head-to-head with troop counters (±20%), squad aura, shields, stuns, counter-attacks, EW buffs &amp; Drone strikes.</p>
+      <span class="eyebrow">IMMERSIVE 5V5 COMBAT ARENA</span>
+      <h1>Custom Battle Simulator</h1>
+      <p>Pit any two squads head-to-head with real hero portraits, troop counters (±20%), shields, stuns, counter-attacks, EW buffs &amp; Drone strikes.</p>
     </div>
 
     <div class="card">
@@ -248,9 +258,7 @@ window.LW.views.battle = function (container) {
         <button class="seg-tab active" data-side="A">Configure Team A</button>
         <button class="seg-tab" data-side="B">Configure Team B</button>
       </div>
-
       <div id="battleEditor"></div>
-
       <div class="row-wrap mt-12">
         <button class="btn btn-primary btn-block" id="runBattleBtn">${ico.battle} Run 5v5 Simulation</button>
       </div>

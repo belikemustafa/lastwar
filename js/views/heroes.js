@@ -110,8 +110,8 @@ window.LW.views.heroes = function (container) {
 
       ${ewHtml}
 
-      <!-- Season-Wise Hero Buffs (S1 - S5) -->
-      <h4 class="section-title" style="margin-top:16px;"><span class="st-text">Season-Wise Buffs &amp; Meta (S1–S5)</span></h4>
+      <!-- Season-Wise Hero Buffs (S1 - S7) -->
+      <h4 class="section-title" style="margin-top:16px;"><span class="st-text">Season-Wise Buffs &amp; Awakening (S1–S7)</span></h4>
       <div class="stack" style="gap:6px;">
         ${hero.seasonBuffs.map((sb) => `
           <div class="card-subtle" style="display:flex;gap:10px;align-items:flex-start;">
@@ -173,7 +173,7 @@ window.LW.views.heroes = function (container) {
             <span class="text-xs text-dim mono">GEAR:</span>
             ${h.gearKeys.map((gk, idx) => `<img src="${GEAR[gk].img}" alt="${GEAR[gk].short}" class="mini-gear-ico ${idx === 0 ? 'first' : ''}" loading="lazy" />`).join('')}
           </div>
-          <span class="text-xs text-accent mono" style="font-weight:700;">SKILLS &amp; S1–S5 →</span>
+          <span class="text-xs text-accent mono" style="font-weight:700;">SKILLS &amp; S1–S7 →</span>
         </div>
       </button>
     `).join('');
@@ -190,7 +190,7 @@ window.LW.views.heroes = function (container) {
     <div class="page-head">
       <span class="eyebrow">COLLECTIBLE HERO CARDS • SERVER #1821</span>
       <h1>All 31 Heroes, Gear &amp; Season Buffs</h1>
-      <p>Every hero card shows artwork, upgrade priority, star target &amp; gear order. Tap any card for skills artwork, Exclusive Weapons &amp; Season 1–5 buffs.</p>
+      <p>Every hero card uses real in-game portraits, upgrade priority, star target &amp; gear order. Tap any card for skills, Exclusive Weapons &amp; Season 1–7 buffs.</p>
     </div>
 
     <div class="stack">
@@ -213,7 +213,7 @@ window.LW.views.heroes = function (container) {
 
       <div class="row-between">
         <span class="text-xs text-muted mono" id="heroesCount"></span>
-        <span class="text-xs text-accent">Tap card for S1–S5 buffs</span>
+        <span class="text-xs text-accent">Tap card for S1–S7 buffs</span>
       </div>
 
       <div class="heroes-grid" id="heroesList"></div>
