@@ -2,19 +2,22 @@
   window.LW = window.LW || {};
 
   const ROUTES = {
-    home: () => window.LW.views.home,
-    heroes: () => window.LW.views.heroes,
-    formations: () => window.LW.views.formations,
-    advisor: () => window.LW.views.advisor,
-    battle: () => window.LW.views.battle,
-    powerups: () => window.LW.views.powerups,
-    infographics: () => window.LW.views.infographics,
-    'desert-storm': () => window.LW.views.desertStorm,
-    seasons: () => window.LW.views.seasons,
-    levelup: () => window.LW.views.levelup
+    home: () => (el) => window.LW.views.home(el),
+    heroes: () => (el) => window.LW.views.heroes(el),
+    gorilla: () => (el) => window.LW.views.gorilla(el),
+    tactics: () => (el) => window.LW.views.tacticsDeco(el, 'tactics'),
+    decorations: () => (el) => window.LW.views.tacticsDeco(el, 'decorations'),
+    formations: () => (el) => window.LW.views.formations(el),
+    advisor: () => (el) => window.LW.views.advisor(el),
+    battle: () => (el) => window.LW.views.battle(el),
+    powerups: () => (el) => window.LW.views.powerups(el),
+    infographics: () => (el) => window.LW.views.infographics(el),
+    'desert-storm': () => (el) => window.LW.views.desertStorm(el),
+    seasons: () => (el) => window.LW.views.seasons(el),
+    levelup: () => (el) => window.LW.views.levelup(el)
   };
 
-  const INTEL_ROUTES = new Set(['formations', 'powerups', 'infographics', 'desert-storm', 'seasons', 'levelup']);
+  const MORE_ROUTES = new Set(['gorilla', 'tactics', 'decorations', 'formations', 'battle', 'powerups', 'desert-storm', 'seasons', 'levelup']);
 
   const mainEl = document.getElementById('appMain');
   const drawerEl = document.getElementById('sectionDrawer');
@@ -25,13 +28,11 @@
   const clockBtn = document.getElementById('serverClockBtn');
   let toastTimer = null;
 
-  // Hydrate static SVG icons in bottom nav and drawer
   document.querySelectorAll('[data-ico]').forEach((el) => {
     const ico = window.LW.icons[el.dataset.ico];
     if (ico) el.innerHTML = ico;
   });
 
-  // ---------- Toast ----------
   window.LW.toast = function (msg) {
     toastEl.textContent = msg;
     toastEl.hidden = false;
@@ -39,7 +40,6 @@
     toastTimer = setTimeout(() => { toastEl.hidden = true; }, 2600);
   };
 
-  // ---------- Modal ----------
   window.LW.openModal = function (html) {
     modalContent.innerHTML = html;
     modalBackdrop.hidden = false;
@@ -57,12 +57,11 @@
     if (e.target === modalBackdrop) window.LW.closeModal();
   });
 
-  // ---------- Live Server #1821 Clock (UTC-2 Apocalypse Time) ----------
+  // Live Server #1821 Clock (UTC-2 Apocalypse Time)
   function tickServerClock() {
     const st = window.LW.getServerTime();
     if (clockTimeEl) clockTimeEl.textContent = st.timeStr;
 
-    // Live-update any telemetry widgets currently on screen
     const liveReset = document.getElementById('liveResetVal');
     const liveArms = document.getElementById('liveArmsVal');
     const liveSt = document.getElementById('liveServerTimeVal');
@@ -119,37 +118,24 @@
     `);
   });
 
-  // ---------- Drawer ----------
-  function openDrawer() {
-    drawerEl.hidden = false;
-    document.body.style.overflow = 'hidden';
-  }
-  function closeDrawer() {
-    drawerEl.hidden = true;
-    document.body.style.overflow = '';
-  }
+  function openDrawer() { drawerEl.hidden = false; document.body.style.overflow = 'hidden'; }
+  function closeDrawer() { drawerEl.hidden = true; document.body.style.overflow = ''; }
 
   document.getElementById('menuToggle').addEventListener('click', openDrawer);
   document.getElementById('bottomMoreBtn').addEventListener('click', openDrawer);
   document.getElementById('closeDrawerBtn').addEventListener('click', closeDrawer);
   drawerEl.addEventListener('click', (e) => { if (e.target === drawerEl) closeDrawer(); });
+  document.addEventListener('keydown', (e) => { if (e.key === 'Escape') { closeDrawer(); window.LW.closeModal(); } });
 
-  document.addEventListener('keydown', (e) => {
-    if (e.key === 'Escape') {
-      closeDrawer();
-      window.LW.closeModal();
-    }
-  });
-
-  // ---------- Router ----------
   function updateActiveNav(route) {
     document.querySelectorAll('[data-route]').forEach((el) => {
       if (el.classList.contains('dnav-btn') || el.classList.contains('qpill') || el.classList.contains('bnav-btn')) {
-        el.classList.toggle('active', el.dataset.route === route);
+        const match = el.dataset.route === route || (el.dataset.route === 'tactics' && route === 'decorations' && el.classList.contains('dnav-btn'));
+        el.classList.toggle('active', match);
       }
     });
     const moreBtn = document.getElementById('bottomMoreBtn');
-    moreBtn.classList.toggle('active', INTEL_ROUTES.has(route));
+    moreBtn.classList.toggle('active', MORE_ROUTES.has(route));
 
     const activePill = document.querySelector(`.qpill[data-route="${route}"]`);
     if (activePill && activePill.scrollIntoView) {
@@ -167,8 +153,7 @@
     }
 
     mainEl.innerHTML = '';
-    const renderFn = ROUTES[clean]();
-    renderFn(mainEl);
+    ROUTES[clean]()(mainEl);
     updateActiveNav(clean);
     tickServerClock();
     window.scrollTo({ top: 0, behavior: 'instant' });

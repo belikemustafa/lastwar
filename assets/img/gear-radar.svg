@@ -1,0 +1,18 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 128 128">
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="1" y2="1"><stop offset="0%" stop-color="#3b0714"/><stop offset="100%" stop-color="#0f1522"/></linearGradient>
+    <radialGradient id="glow" cx="50%" cy="50%" r="50%"><stop offset="0%" stop-color="#38bdf8" stop-opacity="0.45"/><stop offset="100%" stop-color="#38bdf8" stop-opacity="0"/></radialGradient>
+  </defs>
+  <rect width="128" height="128" rx="16" fill="url(#bg)"/>
+  <rect x="4" y="4" width="120" height="120" rx="13" fill="none" stroke="#f43f5e" stroke-width="3"/>
+  <circle cx="64" cy="64" r="44" fill="url(#glow)" stroke="#38bdf8" stroke-width="2.5"/>
+  <circle cx="64" cy="64" r="30" fill="none" stroke="#38bdf8" stroke-opacity="0.55" stroke-width="1.8" stroke-dasharray="5 4"/>
+  <circle cx="64" cy="64" r="16" fill="none" stroke="#ffd166" stroke-width="2"/>
+  <line x1="64" y1="20" x2="64" y2="108" stroke="#38bdf8" stroke-opacity="0.4" stroke-width="1.5"/>
+  <line x1="20" y1="64" x2="108" y2="64" stroke="#38bdf8" stroke-opacity="0.4" stroke-width="1.5"/>
+  <path d="M64 64 L96 36 A44 44 0 0 1 108 64 Z" fill="#ffd166" fill-opacity="0.28"/>
+  <line x1="64" y1="64" x2="96" y2="36" stroke="#ffd166" stroke-width="3" stroke-linecap="round"/>
+  <circle cx="82" cy="48" r="4" fill="#fb7185"/>
+  <circle cx="48" cy="78" r="3.5" fill="#2ecc71"/>
+  <circle cx="64" cy="64" r="5" fill="#ffd166"/>
+</svg>

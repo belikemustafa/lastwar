@@ -10,14 +10,15 @@ window.LW.views.home = function (container) {
     <section class="cmd-hero">
       <div class="row-wrap" style="margin-bottom:6px;">
         <span class="badge badge-ur">WARZONE #1821</span>
-        <span class="badge badge-muted">31 HEROES • SEASONS 0–5</span>
+        <span class="badge badge-success">OFFICIAL LIVE SYNC</span>
+        <span class="badge badge-muted">31 HEROES • GORILLA • S0–S5</span>
       </div>
       <h1>Server #1821 Tactical Command</h1>
-      <p>Built for Warzone #1821 commanders — hero builds, squad counters, personalized upgrade diagnostics, 5v5 battle testing, Desert Storm war map, and downloadable alliance infographics.</p>
+      <p>Hero cards with portraits, gear &amp; season buffs, Overlord Gorilla, Tactics Cards, Decorations priority, 5v5 Battle Sim, Desert Storm war map &amp; HD JPEG guides.</p>
       <div class="row-wrap">
-        <button class="btn btn-primary btn-sm" data-route="advisor">${ico.advisor} Analyze My Squad</button>
-        <button class="btn btn-secondary btn-sm" data-route="battle">${ico.battle} 5v5 Battle Sim</button>
-        <button class="btn btn-secondary btn-sm" data-route="infographics">${ico.download} Download Infographics</button>
+        <button class="btn btn-primary btn-sm" data-route="heroes">${ico.heroes} Hero Cards</button>
+        <button class="btn btn-secondary btn-sm" data-route="gorilla">${ico.powerups} Overlord Gorilla</button>
+        <button class="btn btn-secondary btn-sm" data-route="infographics">${ico.download} JPEG Guides</button>
       </div>
 
       <!-- Live Server #1821 Telemetry -->
@@ -37,7 +38,7 @@ window.LW.views.home = function (container) {
       </div>
     </section>
 
-    <!-- Active VS Duel Banner (Server Time synced) -->
+    <!-- Active VS Duel Banner -->
     <div class="card mt-12" style="border-left:3px solid var(--gold);">
       <div class="row-between">
         <div>
@@ -58,81 +59,119 @@ window.LW.views.home = function (container) {
     <div class="grid-2 grid-hub">
       <button class="hub-tile" data-route="heroes">
         <span class="hub-ico-box">${ico.heroes}</span>
-        <strong>Hero Roster</strong>
-        <small>All 31 UR/SSR/SR heroes, exact skills, EW &amp; gear</small>
+        <strong>Hero Cards</strong>
+        <small>Portraits, gear, skills, priority &amp; S1–S5 buffs</small>
+      </button>
+      <button class="hub-tile" data-route="gorilla">
+        <span class="hub-ico-box">${ico.powerups}</span>
+        <strong>Overlord Gorilla</strong>
+        <small>Rookie Partner I, skills order &amp; bond badges</small>
+      </button>
+      <button class="hub-tile" data-route="tactics">
+        <span class="hub-ico-box">${ico.formations}</span>
+        <strong>Tactics Cards</strong>
+        <small>S4 Core vs Battle sets (PvE &amp; PvP)</small>
+      </button>
+      <button class="hub-tile" data-route="decorations">
+        <span class="hub-ico-box">${ico.levelup}</span>
+        <strong>Decorations</strong>
+        <small>Lv 3 DR → Skill → Crit priority tier list</small>
       </button>
       <button class="hub-tile" data-route="formations">
         <span class="hub-ico-box">${ico.formations}</span>
         <strong>Best Formations</strong>
-        <small>Meta Tank, Air, Missile, Hybrids &amp; F2P decks</small>
+        <small>Meta Tank, Air, Missile, Hybrids &amp; F2P</small>
       </button>
       <button class="hub-tile" data-route="advisor">
         <span class="hub-ico-box">${ico.advisor}</span>
         <strong>Team Advisor</strong>
-        <small>Input your squad for your exact next upgrades</small>
+        <small>Enter your squad for exact next upgrades</small>
       </button>
       <button class="hub-tile" data-route="battle">
         <span class="hub-ico-box">${ico.battle}</span>
         <strong>Battle Simulator</strong>
-        <small>Custom 5v5 fights with counters, skills &amp; drone</small>
-      </button>
-      <button class="hub-tile" data-route="powerups">
-        <span class="hub-ico-box">${ico.powerups}</span>
-        <strong>Powerups Engine</strong>
-        <small>Drone, Mythic Gear, EW, Tech &amp; Gorilla scaling</small>
+        <small>Custom 5v5 fights with counters &amp; skills</small>
       </button>
       <button class="hub-tile" data-route="infographics">
         <span class="hub-ico-box">${ico.infographics}</span>
-        <strong>Infographics &amp; DL</strong>
-        <small>View &amp; download HD PNG guides for alliance chat</small>
+        <strong>JPEG Guides (17)</strong>
+        <small>Detailed low-text HD JPEG downloads</small>
       </button>
       <button class="hub-tile" data-route="desert-storm">
         <span class="hub-ico-box">${ico.desert}</span>
         <strong>Desert Storm</strong>
-        <small>Interactive 11-building map &amp; Silo steal guide</small>
+        <small>11-node war map &amp; Final 60s Silo steal</small>
       </button>
       <button class="hub-tile" data-route="seasons">
         <span class="hub-ico-box">${ico.seasons}</span>
         <strong>Seasons 1–5</strong>
-        <small>Seasonal resource loops &amp; UR hero promos</small>
+        <small>Resource loops &amp; UR promo roadmap</small>
       </button>
-      <button class="hub-tile" data-route="levelup" style="grid-column: 1 / -1;">
-        <div class="row-between">
-          <div class="row-wrap" style="gap:12px;">
-            <span class="hub-ico-box">${ico.levelup}</span>
-            <div>
-              <strong>Fast Level-Up &amp; Upgrade Priority</strong>
-              <div class="text-xs text-muted">HQ 15→35 Rush Path, VS Duel 7-Day Planner, Arms Race Double-Dip &amp; Store Priority</div>
-            </div>
-          </div>
-          <span class="text-accent mono" style="font-weight:700;">OPEN →</span>
-        </div>
+      <button class="hub-tile" data-route="powerups">
+        <span class="hub-ico-box">${ico.powerups}</span>
+        <strong>Powerups Engine</strong>
+        <small>Live Squad 1 power scaling calculator</small>
+      </button>
+      <button class="hub-tile" data-route="levelup">
+        <span class="hub-ico-box">${ico.levelup}</span>
+        <strong>Level Up Fast</strong>
+        <small>HQ 15→35 rush, VS calendar &amp; shops</small>
       </button>
     </div>
 
-    <!-- Compact Counter Triangle -->
-    <h2 class="section-title"><span class="st-text">Combat Counter Matrix</span> <small>±20% DAMAGE</small></h2>
-    <div class="card">
-      <div class="grid-3" style="grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;text-align:center;">
-        <div class="card-subtle" style="border-top:2px solid var(--tank);">
-          <div style="color:var(--tank);display:flex;justify-content:center;margin-bottom:4px;">${ico.tank}</div>
-          <strong style="font-family:var(--font-display);color:var(--tank);font-size:0.86rem;text-transform:uppercase;">Tank</strong>
-          <div class="text-xs text-muted">Beats Missile</div>
-        </div>
-        <div class="card-subtle" style="border-top:2px solid var(--air);">
-          <div style="color:var(--air);display:flex;justify-content:center;margin-bottom:4px;">${ico.aircraft}</div>
-          <strong style="font-family:var(--font-display);color:var(--air);font-size:0.86rem;text-transform:uppercase;">Aircraft</strong>
-          <div class="text-xs text-muted">Beats Tank</div>
-        </div>
-        <div class="card-subtle" style="border-top:2px solid var(--missile);">
-          <div style="color:var(--missile);display:flex;justify-content:center;margin-bottom:4px;">${ico.missile}</div>
-          <strong style="font-family:var(--font-display);color:var(--missile);font-size:0.86rem;text-transform:uppercase;">Missile</strong>
-          <div class="text-xs text-muted">Beats Aircraft</div>
-        </div>
-      </div>
-      <div class="text-xs text-muted mt-12" style="text-align:center;">
-        Deploy <strong>5 heroes of the same troop type</strong> to activate the maximum <strong>+20% HP, Attack &amp; Defense</strong> aura.
-      </div>
+    <!-- Official Last War Website Live Sync Feed -->
+    <h2 class="section-title"><span class="st-text">Official Last War Live Feed</span> <small>AUTO-SYNCED EVERY 6H</small></h2>
+    <div class="card" id="officialFeedBox">
+      <div class="text-xs text-muted mono">Connecting to official sync feed...</div>
     </div>
   `;
+
+  function loadOfficialFeed(manual) {
+    const box = container.querySelector('#officialFeedBox');
+    fetch(`./data/live-official.json?t=${Date.now()}`)
+      .then((r) => r.json())
+      .then((feed) => {
+        const synced = feed.lastSyncedUtc ? new Date(feed.lastSyncedUtc).toLocaleString() : 'Live';
+        box.innerHTML = `
+          <div class="row-between">
+            <div>
+              <span class="badge badge-success">${feed.status || 'LIVE SYNC'}</span>
+              <span class="text-xs text-dim mono" style="margin-left:6px;">Synced: ${synced}</span>
+            </div>
+            <button class="btn btn-secondary btn-sm" id="refreshOfficialBtn">Check Live</button>
+          </div>
+          <div class="stack mt-12" style="gap:7px;">
+            ${(feed.highlights || []).map((h) => `
+              <div class="card-subtle">
+                <div class="row-between">
+                  <strong class="text-xs" style="font-family:var(--font-display);text-transform:uppercase;">${h.title}</strong>
+                  <span class="badge badge-ur">${h.tag}</span>
+                </div>
+                <div class="text-xs text-muted mt-8">${h.summary}</div>
+              </div>
+            `).join('')}
+          </div>
+          <div class="dl-bar">
+            <span class="text-xs text-muted">Auto-synced from <strong>lastwar.com</strong> via GitHub Actions</span>
+            <div class="row-wrap">
+              <a class="btn btn-secondary btn-sm" href="${feed.officialUrl || 'https://www.lastwar.com'}" target="_blank" rel="noopener noreferrer" style="text-decoration:none;">Official Site ↗</a>
+              <a class="btn btn-secondary btn-sm" href="${feed.storeUrl || 'https://store.lastwar.com'}" target="_blank" rel="noopener noreferrer" style="text-decoration:none;">Web Store ↗</a>
+            </div>
+          </div>
+        `;
+        box.querySelector('#refreshOfficialBtn').addEventListener('click', () => loadOfficialFeed(true));
+        if (manual) window.LW.toast('Synced latest official Last War feed');
+      })
+      .catch(() => {
+        box.innerHTML = `
+          <div class="row-between">
+            <span class="badge badge-ur">OFFICIAL LINKS</span>
+            <a class="btn btn-secondary btn-sm" href="https://www.lastwar.com" target="_blank" rel="noopener noreferrer" style="text-decoration:none;">Open lastwar.com ↗</a>
+          </div>
+          <p class="text-xs text-muted mt-8 mb-0">Live feed syncs automatically via GitHub Pages (data/live-official.json).</p>
+        `;
+      });
+  }
+
+  loadOfficialFeed(false);
 };

@@ -818,6 +818,122 @@ input[type="range"] { width: 100%; accent-color: var(--gold); height: 24px; curs
 }
 
 .hero-card-body { flex: 1; min-width: 0; }
+
+/* Collectible Pro Hero Cards with Portrait Photos & Gear Strip */
+.hero-card-pro {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  background: linear-gradient(180deg, #162033 0%, #0f1623 100%);
+  border: 1px solid var(--line-strong);
+  border-radius: 10px;
+  padding: 11px;
+  text-align: left;
+  width: 100%;
+  position: relative;
+  overflow: hidden;
+  box-shadow: var(--bevel);
+  transition: transform 0.12s, border-color 0.15s;
+}
+.hero-card-pro::before { content: ''; position: absolute; top: 0; left: 0; right: 0; height: 3px; }
+.hero-card-pro.rarity-UR::before { background: linear-gradient(90deg, #ffd166, #d98b0b); }
+.hero-card-pro.rarity-SSR::before { background: linear-gradient(90deg, #c084fc, #7e22ce); }
+.hero-card-pro.rarity-SR::before { background: linear-gradient(90deg, #60a5fa, #1d4ed8); }
+.hero-card-pro:hover { border-color: var(--gold); }
+.hero-card-pro:active { transform: scale(0.99); }
+
+.hcp-top { display: flex; gap: 11px; align-items: flex-start; }
+.hcp-info { flex: 1; min-width: 0; }
+.hcp-name { font-family: var(--font-display); font-size: 1.06rem; text-transform: uppercase; letter-spacing: 0.02em; }
+.hcp-prio { display: flex; flex-wrap: wrap; align-items: center; gap: 6px; }
+
+.hero-photo {
+  width: 68px;
+  height: 68px;
+  border-radius: 9px;
+  object-fit: cover;
+  border: 2px solid var(--line-strong);
+  flex-shrink: 0;
+  background: #0b1019;
+}
+.hero-card-pro.rarity-UR .hero-photo { border-color: rgba(240, 180, 41, 0.72); }
+.hero-card-pro.rarity-SSR .hero-photo { border-color: rgba(176, 107, 249, 0.7); }
+.hero-card-pro.rarity-SR .hero-photo { border-color: rgba(77, 148, 255, 0.65); }
+
+.hero-photo-lg {
+  width: 78px;
+  height: 78px;
+  border-radius: 10px;
+  object-fit: cover;
+  border: 2px solid var(--gold);
+  flex-shrink: 0;
+  background: #0b1019;
+}
+
+.hero-svg-portrait { display: grid; place-items: center; overflow: hidden; }
+.hero-svg-portrait svg { width: 100%; height: 100%; }
+
+.hcp-bottom {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  padding-top: 8px;
+  border-top: 1px solid var(--line);
+}
+
+.hcp-gears { display: flex; align-items: center; gap: 5px; }
+.mini-gear-ico {
+  width: 24px;
+  height: 24px;
+  border-radius: 5px;
+  object-fit: cover;
+  border: 1px solid var(--line-strong);
+}
+.mini-gear-ico.first { border-color: var(--gold); box-shadow: 0 0 6px rgba(240, 180, 41, 0.45); }
+
+/* 4-Piece Gear Grid in Hero Modal */
+.gear-grid-4 { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 7px; }
+.gear-slot-card {
+  background: var(--bg-inset);
+  border: 1px solid var(--line);
+  border-radius: 8px;
+  padding: 7px 5px;
+  text-align: center;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 4px;
+  position: relative;
+}
+.gear-slot-card.gear-first { border-color: var(--gold); background: rgba(240, 180, 41, 0.07); }
+.gear-order { position: absolute; top: 4px; left: 5px; font-size: 0.62rem; font-weight: 800; color: var(--gold); }
+.gear-thumb { width: 42px; height: 42px; border-radius: 7px; object-fit: cover; }
+.gear-slot-card strong { font-family: var(--font-display); font-size: 0.74rem; text-transform: uppercase; }
+.gear-slot-card small { font-size: 0.62rem; color: var(--text-muted); line-height: 1.15; }
+
+/* Skill Cards with Artwork Photos */
+.skill-art-card { display: flex; align-items: flex-start; gap: 11px; }
+.skill-thumb {
+  width: 48px;
+  height: 48px;
+  border-radius: 8px;
+  object-fit: cover;
+  border: 1px solid rgba(240, 180, 41, 0.4);
+  flex-shrink: 0;
+}
+
+/* Overlord Gorilla Hero Banner */
+.gorilla-hero-row { display: flex; gap: 14px; align-items: center; flex-wrap: wrap; }
+.gorilla-portrait {
+  width: 108px;
+  height: 108px;
+  border-radius: 12px;
+  object-fit: cover;
+  border: 2px solid var(--gold);
+  box-shadow: 0 0 20px rgba(240, 180, 41, 0.25);
+  flex-shrink: 0;
+}
 .hero-card-top { display: flex; align-items: center; gap: 6px; flex-wrap: wrap; }
 .hero-card-top strong {
   font-family: var(--font-display);

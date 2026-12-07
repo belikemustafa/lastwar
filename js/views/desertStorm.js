@@ -107,8 +107,8 @@ window.LW.views.desertStorm = function (container) {
       <div class="dl-bar">
         <span class="text-xs text-muted">Share this map with Server #1821 alliance chat</span>
         <div class="row-wrap">
-          <button class="btn btn-primary btn-sm" id="dlDsPng">${ico.download} Download PNG</button>
-          <button class="btn btn-secondary btn-sm" id="dlDsSvg">SVG</button>
+          <button class="btn btn-primary btn-sm" id="dlDsPng">${ico.download} Download JPEG</button>
+          <button class="btn btn-secondary btn-sm" id="dlDsSvg">PNG</button>
         </div>
       </div>
 
@@ -157,10 +157,10 @@ window.LW.views.desertStorm = function (container) {
 
   const mapSvg = container.querySelector('#dsMapSvg');
   container.querySelector('#dlDsPng').addEventListener('click', () => {
-    window.LW.exporter.downloadPng(mapSvg, 's1821-desert-storm-map', 'Desert Storm Tactical Map', '11 Objectives • Center Shields Drop at 10:00');
+    window.LW.exporter.downloadJpg(mapSvg, 's1821-desert-storm-map', 'DESERT STORM WAR MAP', '11 Objectives • Center Shields Drop at 10:00');
   });
   container.querySelector('#dlDsSvg').addEventListener('click', () => {
-    window.LW.exporter.downloadSvg(mapSvg, 's1821-desert-storm-map', 'Desert Storm Tactical Map', '11 Objectives • Center Shields Drop at 10:00');
+    window.LW.exporter.downloadPng(mapSvg, 's1821-desert-storm-map', 'DESERT STORM WAR MAP', '11 Objectives • Center Shields Drop at 10:00');
   });
 
   renderInspector();

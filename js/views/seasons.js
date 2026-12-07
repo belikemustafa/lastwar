@@ -50,8 +50,8 @@ window.LW.views.seasons = function (container) {
         <div class="dl-bar">
           <span class="text-xs text-muted">Export ${s.num} loop infographic for Server #1821</span>
           <div class="row-wrap">
-            <button class="btn btn-primary btn-sm" id="dlSeasonPng">${ico.download} Download PNG</button>
-            <button class="btn btn-secondary btn-sm" id="dlSeasonSvg">SVG</button>
+            <button class="btn btn-primary btn-sm" id="dlSeasonPng">${ico.download} Download JPEG</button>
+            <button class="btn btn-secondary btn-sm" id="dlSeasonSvg">PNG</button>
           </div>
         </div>
 
@@ -77,10 +77,10 @@ window.LW.views.seasons = function (container) {
 
     const loopSvg = body.querySelector('#seasonLoopSvg');
     body.querySelector('#dlSeasonPng').addEventListener('click', () => {
-      window.LW.exporter.downloadPng(loopSvg, `s1821-${s.id}-infographic`, s.name, `${s.theme} • ${s.urPromo}`);
+      window.LW.exporter.downloadJpg(loopSvg, `s1821-${s.id}-infographic`, s.name.toUpperCase(), `${s.theme} • ${s.urPromo}`);
     });
     body.querySelector('#dlSeasonSvg').addEventListener('click', () => {
-      window.LW.exporter.downloadSvg(loopSvg, `s1821-${s.id}-infographic`, s.name, `${s.theme} • ${s.urPromo}`);
+      window.LW.exporter.downloadPng(loopSvg, `s1821-${s.id}-infographic`, s.name.toUpperCase(), `${s.theme} • ${s.urPromo}`);
     });
   }
 
@@ -122,7 +122,7 @@ window.LW.views.seasons = function (container) {
       </div>
       <div class="dl-bar">
         <span class="text-xs text-muted">Profession Rule: Start on Engineer, switch to War Leader for late PvP</span>
-        <button class="btn btn-primary btn-sm" id="dlUrTimelinePng">${ico.download} Download PNG</button>
+        <button class="btn btn-primary btn-sm" id="dlUrTimelinePng">${ico.download} Download JPEG</button>
       </div>
     </div>
   `;
@@ -139,7 +139,7 @@ window.LW.views.seasons = function (container) {
 
   const tlSvg = container.querySelector('#urTimelineSvg');
   container.querySelector('#dlUrTimelinePng').addEventListener('click', () => {
-    window.LW.exporter.downloadPng(tlSvg, 's1821-ur-promotion-timeline', 'Seasons 1-5 SSR to UR Promotion Roadmap', 'Mason (S1) • Violet (S2) • Scarlett (S3) • Sarah (S4) • Venom (S5)');
+    window.LW.exporter.downloadJpg(tlSvg, 's1821-ur-promotion-timeline', 'SEASONS 1-5 UR PROMOTION ROADMAP', 'Mason (S1) • Violet (S2) • Scarlett (S3) • Sarah (S4) • Venom (S5)');
   });
 
   renderSeason();

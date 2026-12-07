@@ -1,4 +1,4 @@
-const CACHE_NAME = 'lastwar-hq-s1821-v2';
+const CACHE_NAME = 'lastwar-hq-s1821-v3';
 const ASSETS = [
   './',
   './index.html',
@@ -7,6 +7,10 @@ const ASSETS = [
   './js/icons.js',
   './js/exporter.js',
   './js/data/heroes.js',
+  './js/data/heroExtras.js',
+  './js/data/gorilla.js',
+  './js/data/tacticsCards.js',
+  './js/data/decorations.js',
   './js/data/formations.js',
   './js/data/powerups.js',
   './js/data/desertStorm.js',
@@ -16,6 +20,8 @@ const ASSETS = [
   './js/engine/simulator.js',
   './js/views/home.js',
   './js/views/heroes.js',
+  './js/views/gorilla.js',
+  './js/views/tacticsDeco.js',
   './js/views/formations.js',
   './js/views/advisor.js',
   './js/views/battle.js',
@@ -45,6 +51,10 @@ self.addEventListener('activate', (event) => {
 
 self.addEventListener('fetch', (event) => {
   if (event.request.method !== 'GET') return;
+  if (event.request.url.includes('live-official.json')) {
+    event.respondWith(fetch(event.request).catch(() => caches.match(event.request)));
+    return;
+  }
   event.respondWith(
     fetch(event.request)
       .then((res) => {
