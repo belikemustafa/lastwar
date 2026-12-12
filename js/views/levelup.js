@@ -23,7 +23,7 @@ window.LW.views.levelup = function (container) {
         <span class="badge badge-ur mono">${d.vp}</span>
       </div>
 
-      <div class="grid-2 mt-12">
+      <div class="grid-2 grid-stack-xs mt-12">
         <div class="card-subtle" style="border-top:2px solid var(--success);">
           <strong class="text-xs text-success" style="font-family:var(--font-display);letter-spacing:0.05em;">SPEND / EXECUTE TODAY</strong>
           <ul class="text-xs text-muted" style="padding-left:15px;margin:7px 0 0;">

@@ -56,7 +56,7 @@ window.LW.views.survivors = function (container) {
 
     <!-- Best Special UR Survivors -->
     <h2 class="section-title"><span class="st-text">Top Special UR Survivors</span></h2>
-    <div class="grid-2">
+    <div class="grid-2 grid-stack-xs">
       <div class="card-flat" style="border-top:3px solid var(--accent);">
         <span class="badge badge-ur">#1 BEST VALUE</span>
         <h3 style="margin:6px 0 4px;font-size:1rem;">Taylor (Adventurer)</h3>

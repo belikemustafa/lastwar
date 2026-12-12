@@ -34,6 +34,66 @@
   const themeBtn = document.getElementById('themeToggle');
   let toastTimer = null;
 
+  // Defensive Mobile Keyboard Stability (locks --stable-vh on width-change only, prevents jump/shift)
+  (function initKeyboardStability() {
+    const root = document.documentElement;
+    let lastWidth = window.innerWidth;
+    let preFocusScrollY = window.scrollY || 0;
+    let blurTimer = null;
+
+    function isTextInput(el) {
+      if (!el || el.nodeType !== 1) return false;
+      if (el.isContentEditable) return true;
+      const tag = el.tagName;
+      if (tag === 'TEXTAREA' || tag === 'SELECT') return true;
+      if (tag === 'INPUT') {
+        const type = (el.type || 'text').toLowerCase();
+        return !['checkbox', 'radio', 'range', 'button', 'submit', 'reset', 'file', 'color', 'hidden'].includes(type);
+      }
+      return false;
+    }
+
+    function updateStableVh(force) {
+      const w = window.innerWidth;
+      if (!force && (Math.abs(w - lastWidth) <= 2 || isTextInput(document.activeElement))) {
+        return;
+      }
+      lastWidth = w;
+      root.style.setProperty('--stable-vh', `${window.innerHeight}px`);
+    }
+
+    updateStableVh(true);
+    window.addEventListener('resize', () => updateStableVh(false), { passive: true });
+    window.addEventListener('orientationchange', () => {
+      setTimeout(() => updateStableVh(true), 250);
+    }, { passive: true });
+
+    document.addEventListener('focusin', (e) => {
+      if (!isTextInput(e.target)) return;
+      clearTimeout(blurTimer);
+      if (!root.classList.contains('kb-open')) {
+        preFocusScrollY = window.scrollY || window.pageYOffset || 0;
+      }
+      root.classList.add('kb-open');
+    }, { passive: true });
+
+    document.addEventListener('focusout', (e) => {
+      if (!isTextInput(e.target)) return;
+      clearTimeout(blurTimer);
+      blurTimer = setTimeout(() => {
+        if (isTextInput(document.activeElement)) return;
+        root.classList.remove('kb-open');
+        const maxScroll = Math.max(0, document.documentElement.scrollHeight - window.innerHeight);
+        const vvOffset = window.visualViewport ? window.visualViewport.offsetTop : 0;
+        const currY = window.scrollY || window.pageYOffset || 0;
+        if (vvOffset > 0 || currY > maxScroll) {
+          const targetY = Math.min(maxScroll, Math.max(0, currY > maxScroll ? preFocusScrollY : currY));
+          window.scrollTo(0, targetY);
+        }
+      }, 140);
+    }, { passive: true });
+  })();
+
   document.querySelectorAll('[data-ico]').forEach((el) => {
     const ico = window.LW.icons[el.dataset.ico];
     if (ico) el.innerHTML = ico;
@@ -161,8 +221,14 @@
     moreBtn.classList.toggle('active', MORE_ROUTES.has(route));
 
     const activePill = document.querySelector(`.qpill[data-route="${route}"]`);
-    if (activePill && activePill.scrollIntoView) {
-      activePill.scrollIntoView({ behavior: 'smooth', inline: 'center', block: 'nearest' });
+    const quickStrip = document.getElementById('quickStrip');
+    if (activePill && quickStrip) {
+      const targetLeft = Math.max(0, activePill.offsetLeft - (quickStrip.clientWidth - activePill.offsetWidth) / 2);
+      if (typeof quickStrip.scrollTo === 'function') {
+        quickStrip.scrollTo({ left: targetLeft, behavior: 'smooth' });
+      } else {
+        quickStrip.scrollLeft = targetLeft;
+      }
     }
   }
 
@@ -179,7 +245,7 @@
     ROUTES[clean]()(mainEl);
     updateActiveNav(clean);
     tickServerClock();
-    window.scrollTo({ top: 0, behavior: 'instant' });
+    window.scrollTo(0, 0);
   };
 
   document.addEventListener('click', (e) => {

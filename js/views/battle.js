@@ -116,13 +116,13 @@ window.LW.views.battle = function (container) {
             <div class="card-subtle" style="padding:8px 10px;display:flex;align-items:center;gap:9px;">
               ${h ? `<img src="${h.portrait}" alt="${h.name}" style="width:38px;height:38px;border-radius:9px;object-fit:cover;flex-shrink:0;" />` : ''}
               <div style="flex:1;min-width:0;">
-                <div style="display:grid;grid-template-columns:1.5fr 0.65fr 0.7fr 0.7fr;gap:5px;align-items:center;">
-                  <select class="select b-hero" data-idx="${idx}" style="padding:6px;font-size:0.8rem;">${heroOptions(s.heroId)}</select>
-                  <select class="select b-stars mono" data-idx="${idx}" style="padding:6px;font-size:0.78rem;">
+                <div class="battle-slot-grid">
+                  <select class="select b-hero" data-idx="${idx}" aria-label="Hero">${heroOptions(s.heroId)}</select>
+                  <select class="select b-stars mono" data-idx="${idx}" aria-label="Stars">
                     ${[1, 2, 3, 4, 5].map((st) => `<option value="${st}" ${s.stars === st ? 'selected' : ''}>${st}★</option>`).join('')}
                   </select>
-                  <input type="number" class="input b-lv mono" data-idx="${idx}" min="1" max="175" value="${s.level}" style="padding:6px;font-size:0.78rem;" />
-                  <input type="number" class="input b-ew mono" data-idx="${idx}" min="0" max="30" value="${s.ew}" style="padding:6px;font-size:0.78rem;" />
+                  <input type="number" class="input b-lv mono" data-idx="${idx}" min="1" max="175" value="${s.level}" aria-label="Hero Level" />
+                  <input type="number" class="input b-ew mono" data-idx="${idx}" min="0" max="30" value="${s.ew}" aria-label="Exclusive Weapon Level" />
                 </div>
                 <div class="text-xs text-dim mono" style="margin-top:3px;">${slotNames[idx].toUpperCase()} • STARS • LV • EW</div>
               </div>

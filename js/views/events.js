@@ -117,7 +117,7 @@ window.LW.views.events = function (container) {
               <div class="text-xs text-muted">${e.cadence}</div>
             </div>
           </div>
-          <div class="grid-2 mt-12">
+          <div class="grid-2 grid-stack-xs mt-12">
             <div class="card-subtle" style="border-top:3px solid var(--success);">
               <div class="text-xs text-success" style="font-weight:800;">#1 BEST BUY</div>
               <div class="text-xs mt-8"><strong>${e.bestBuy}</strong></div>
@@ -137,7 +137,7 @@ window.LW.views.events = function (container) {
 
     <!-- Visual VS Duel 4-Week Rankings & 6-Day Overlord Icon Matrix -->
     <h2 class="section-title"><span class="st-text">VS Duel 4-Week League Strategy &amp; 6-Day Matrix</span></h2>
-    <div class="grid-2">
+    <div class="grid-2 grid-stack-xs">
       <article class="card">
         <span class="badge badge-ur">4-WEEK LEAGUE MATH</span>
         <h3 style="margin:6px 0 6px;font-size:1.02rem;">VS Duel Rankings (W-L-W-L Strategy)</h3>

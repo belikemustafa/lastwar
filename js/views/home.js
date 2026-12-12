@@ -164,7 +164,7 @@ window.LW.views.home = function (container) {
     </div>
 
     <!-- Indigo Spotlight Card + Quick Advisor -->
-    <div class="grid-2 mt-16">
+    <div class="grid-2 grid-stack-xs mt-16">
       <div class="card-indigo">
         <span class="badge" style="background:rgba(249,115,22,0.25);color:#fdba74;">PERSONALIZED SQUAD AUDIT</span>
         <h3 style="margin:8px 0 6px;font-size:1.15rem;">Upgrade My Team</h3>

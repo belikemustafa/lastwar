@@ -488,8 +488,8 @@ window.LW.views.desertStorm = function (container) {
       </div>
 
       <!-- Fully Editable Building Name, Rate, Shield & Color -->
-      <div class="grid-3 mt-12" style="grid-template-columns:1.5fr 0.75fr 0.75fr;gap:7px;">
-        <div class="form-group">
+      <div class="ds-node-fields mt-12">
+        <div class="form-group ds-node-name-field">
           <label for="selLabelInput">Building Name (Editable)</label>
           <input id="selLabelInput" class="input" value="${(assign.label || '').replace(/"/g, '&quot;')}" />
         </div>
@@ -503,7 +503,7 @@ window.LW.views.desertStorm = function (container) {
         </div>
       </div>
 
-      <div class="grid-2 mt-8" style="gap:8px;">
+      <div class="ds-form-grid mt-8">
         <div class="form-group">
           <label for="selNamesInput">Assigned Players (comma separated)</label>
           <input id="selNamesInput" class="input" placeholder="Tap chips below or type names..." value="${(assign.names || '').replace(/"/g, '&quot;')}" />
@@ -576,7 +576,7 @@ window.LW.views.desertStorm = function (container) {
       </div>
 
       <div class="card">
-        <div class="grid-2" style="gap:8px;margin-bottom:10px;">
+        <div class="ds-form-grid" style="margin-bottom:10px;">
           <div class="form-group">
             <label for="dsTitle">Map Header Title</label>
             <input id="dsTitle" class="input" value="${plan.title.replace(/"/g, '&quot;')}" />
@@ -597,7 +597,7 @@ window.LW.views.desertStorm = function (container) {
 
         <details class="accordion" style="margin-bottom:10px;">
           <summary>Edit Lane Labels &amp; Center Banner</summary>
-          <div class="accordion-body grid-3" style="grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;">
+          <div class="accordion-body ds-lane-fields">
             <div class="form-group">
               <label for="dsLeftLane">Left Lane</label>
               <input id="dsLeftLane" class="input" value="${(plan.leftLaneLabel || '').replace(/"/g, '&quot;')}" />
@@ -630,7 +630,7 @@ window.LW.views.desertStorm = function (container) {
 
         <div class="dl-bar">
           <div class="row-wrap" style="width:100%;">
-            <button class="btn btn-primary" id="dlDsMapJpg" style="flex:1;">${ico.download} Download Map (HD JPEG)</button>
+            <button class="btn btn-primary ds-primary-dl" id="dlDsMapJpg">${ico.download} Download Map (HD JPEG)</button>
             <button class="btn btn-secondary btn-sm" id="copyPlanBtn">Copy Chat</button>
             <button class="btn btn-secondary btn-sm" id="sampleNamesBtn">Sample 20</button>
             <button class="btn btn-secondary btn-sm" id="clearNamesBtn">Reset</button>
@@ -644,7 +644,7 @@ window.LW.views.desertStorm = function (container) {
 
         <div id="dsSelectedEditor" class="card-subtle mt-12"></div>
 
-        <div class="grid-2 mt-12" style="gap:9px;">
+        <div class="ds-form-grid mt-12" style="gap:9px;">
           <div class="form-group">
             <label for="dsSubs">Substitutes / Reserves (Footer)</label>
             <input id="dsSubs" class="input" placeholder="e.g. Kai, Orion, Wolf, Frost" value="${(plan.subs || '').replace(/"/g, '&quot;')}" />
@@ -687,7 +687,7 @@ window.LW.views.desertStorm = function (container) {
       <div class="stack">
         ${plan.tactics.map((t, idx) => `
           <div class="card-flat" style="border-left:4px solid ${idx === 0 ? 'var(--info)' : idx === 1 ? 'var(--accent)' : 'var(--danger)'};">
-            <div class="grid-2" style="gap:8px;margin-bottom:8px;">
+            <div class="ds-form-grid" style="margin-bottom:8px;">
               <div class="form-group">
                 <label>Phase ${idx + 1} Time Window</label>
                 <input class="input mono tac-time" data-tidx="${idx}" value="${t.time.replace(/"/g, '&quot;')}" />

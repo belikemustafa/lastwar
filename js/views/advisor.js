@@ -189,11 +189,11 @@ window.LW.views.advisor = function (container) {
               <img class="adv-slot-img" data-idx="${i}" src="${h ? h.portrait : 'assets/img/hero-kimberly.jpg'}" alt="${h ? h.name : 'Hero'}" style="width:48px;height:48px;border-radius:11px;object-fit:cover;flex-shrink:0;border:2px solid var(--line-strong);" />
               <div style="flex:1;min-width:0;">
                 <div class="eyebrow" style="margin-bottom:5px;">${slotLabels[i]}</div>
-                <div class="grid-2" style="gap:8px;">
+                <div class="adv-slot-controls">
                   <select class="select slot-hero" data-idx="${i}">
                     ${heroOptions(slot.heroId)}
                   </select>
-                  <div style="display:grid;grid-template-columns:1fr 1fr 1fr;gap:5px;">
+                  <div class="adv-slot-stats">
                     <select class="select slot-stars mono" data-idx="${i}" aria-label="Stars" style="padding:6px;">
                       ${[1, 2, 3, 4, 5].map((st) => `<option value="${st}" ${slot.stars === st ? 'selected' : ''}>${st}★</option>`).join('')}
                     </select>

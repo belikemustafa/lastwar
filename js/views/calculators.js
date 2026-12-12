@@ -131,7 +131,7 @@ window.LW.views.calculators = function (container) {
         <div class="card">
           <span class="eyebrow">UR GOLD &amp; MYTHIC RED GEAR</span>
           <h2 style="margin:4px 0 12px;font-size:1.15rem;">Gear Ore, Gold &amp; Blueprints Calculator</h2>
-          <div class="grid-3" style="grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;">
+          <div class="calc-gear-grid">
             <div class="form-group">
               <label for="grFrom">Current Stage</label>
               <select id="grFrom" class="select">
@@ -154,7 +154,7 @@ window.LW.views.calculators = function (container) {
                 <option value="6" selected>Mythic Red (5★)</option>
               </select>
             </div>
-            <div class="form-group">
+            <div class="form-group calc-gear-qty">
               <label for="grQty">Pieces (1–20)</label>
               <input id="grQty" type="number" min="1" max="20" value="1" class="input mono" />
             </div>
