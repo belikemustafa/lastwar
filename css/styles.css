@@ -119,8 +119,7 @@ html, body {
   -webkit-font-smoothing: antialiased;
   -webkit-text-size-adjust: 100%;
   text-size-adjust: 100%;
-  overscroll-behavior-y: none;
-  overflow-x: hidden;
+  overflow-x: clip;
 }
 
 button, input, select, textarea { font-family: inherit; color: inherit; }
@@ -1308,4 +1307,15 @@ table.data-table tr:last-child td { border-bottom: none; }
   .heroes-grid { grid-template-columns: repeat(3, minmax(0, 1fr)); }
   .grid-3 { grid-template-columns: repeat(3, minmax(0, 1fr)); }
   .grid-hub { grid-template-columns: repeat(4, minmax(0, 1fr)); }
+}
+
+/* Mobile scroll fix: keep root viewport as sole vertical scroll container */
+html {
+  overflow-x: clip;
+  overscroll-behavior-y: none;
+}
+body {
+  overflow-x: clip;
+  overflow-y: visible;
+  overscroll-behavior-y: auto;
 }
